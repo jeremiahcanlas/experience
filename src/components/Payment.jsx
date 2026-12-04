@@ -57,7 +57,9 @@ const Payment = ({ planId, onSelectPlan, onSection }) => {
   // only the current step's screen is rendered
   const screens = {
     [STEP.addingPlan]: (
-      <PaymentLoader message={paymentCopy.addingMembership(selectedPlan.tier)} />
+      <PaymentLoader
+        message={paymentCopy.addingMembership(selectedPlan.tier)}
+      />
     ),
     [STEP.form]: (
       <CheckoutForm

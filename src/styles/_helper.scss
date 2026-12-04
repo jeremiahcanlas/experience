@@ -8,7 +8,13 @@
 
 .glow {
   -webkit-text-stroke: 0.06em transparent;
-  background: linear-gradient(to left, $yellow 19%, $green 38%, $purple 67%, $red 99%);
+  background: linear-gradient(
+    to left,
+    $yellow 19%,
+    $green 38%,
+    $purple 67%,
+    $red 99%
+  );
   // the prefixed form is for older Safari
   -webkit-background-clip: text;
   background-clip: text;

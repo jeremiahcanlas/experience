@@ -54,7 +54,11 @@ const CheckoutForm = ({ planId, onSelectPlan, onSubmit }) => {
           <p>{paymentCopy.planStep}</p>
           <div className="labels">
             {plans.map((plan) => (
-              <label htmlFor={plan.id} style={{ color: plan.color }} key={plan.id}>
+              <label
+                htmlFor={plan.id}
+                style={{ color: plan.color }}
+                key={plan.id}
+              >
                 <input
                   type="radio"
                   name="plan"

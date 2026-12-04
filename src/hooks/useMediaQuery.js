@@ -7,8 +7,11 @@ export default function useMediaQuery(query) {
       mediaQuery.addEventListener("change", onChange);
       return () => mediaQuery.removeEventListener("change", onChange);
     },
-    [query]
+    [query],
   );
 
-  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches);
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+  );
 }

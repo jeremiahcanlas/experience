@@ -73,7 +73,8 @@ export const paymentCopy = {
   privacyPolicy: "Privacy Policy",
   checkout: "Checkout",
   loaderAlt: "nyancat",
-  addingMembership: (tierName) => `ADDING ${tierName.toUpperCase()} MEMBERSHIP...`,
+  addingMembership: (tierName) =>
+    `ADDING ${tierName.toUpperCase()} MEMBERSHIP...`,
   processing: "Processing your order...",
   thanks: "Thank you,",
   subscribed: "Thank you for subscribing.",

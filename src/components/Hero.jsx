@@ -55,7 +55,10 @@ const Hero = ({ ref }) => {
       </picture>
 
       <div className="main">
-        <m.h1 className="fancy" {...fadeIn({ from: "bottom", ...REVEAL.title })}>
+        <m.h1
+          className="fancy"
+          {...fadeIn({ from: "bottom", ...REVEAL.title })}
+        >
           {heroCopy.titleStart}
           <span className="glow">{heroCopy.titleHighlight}</span>
           {heroCopy.titleEnd}

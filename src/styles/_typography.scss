@@ -6,18 +6,18 @@
 // -webkit-text-stroke draws as lines inside the letters of .fancy headings.
 // Licensed under the SIL Open Font License; see ../assets/fonts/OFL.txt.
 @font-face {
-  font-family: 'Roboto Outline';
+  font-family: "Roboto Outline";
   font-style: normal;
   font-weight: 900;
   font-display: swap;
-  src: url('../assets/fonts/roboto-outline-latin-900.woff2') format('woff2');
+  src: url("../assets/fonts/roboto-outline-latin-900.woff2") format("woff2");
 }
 
 // Anton and Work Sans are bundled from @fontsource (imported in main.jsx).
 // Work Sans is the variable version: one file covers every weight.
-$font: 'Work Sans Variable', sans-serif;
-$bold: 'Roboto Outline', sans-serif;
-$logo: 'Anton', sans-serif;
+$font: "Work Sans Variable", sans-serif;
+$bold: "Roboto Outline", sans-serif;
+$logo: "Anton", sans-serif;
 
 // White body text on the full-screen photo and video sections, shared by
 // their taglines and button labels.

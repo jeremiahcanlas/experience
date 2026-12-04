@@ -17,11 +17,11 @@ export default function useSectionObserver(name, onSection) {
             return current === name ? SECTION.none : current;
           });
         },
-        { rootMargin: VIEWPORT_MIDLINE }
+        { rootMargin: VIEWPORT_MIDLINE },
       );
       observer.observe(element);
       return () => observer.disconnect();
     },
-    [name, onSection]
+    [name, onSection],
   );
 }

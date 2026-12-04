@@ -42,7 +42,10 @@ const Sound = ({ ref }) => (
       />
     </div>
 
-    <m.div className="scroll" {...fadeIn({ from: "top", ...REVEAL.scrollArrow })}>
+    <m.div
+      className="scroll"
+      {...fadeIn({ from: "top", ...REVEAL.scrollArrow })}
+    >
       <button
         type="button"
         className="reset-button"

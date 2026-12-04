@@ -29,22 +29,30 @@ describe("Payment", () => {
 
   it("goes from loader, to form, to processing, to the confirmation", async () => {
     const user = userEvent.setup({ delay: null });
-    render(
-      <Payment planId="pro" onSelectPlan={vi.fn()} onSection={vi.fn()} />
-    );
+    render(<Payment planId="pro" onSelectPlan={vi.fn()} onSection={vi.fn()} />);
 
-    expect(screen.getByText(paymentCopy.addingMembership("Pro"))).toBeInTheDocument();
+    expect(
+      screen.getByText(paymentCopy.addingMembership("Pro")),
+    ).toBeInTheDocument();
 
     await waitForLoader();
-    await user.type(screen.getByLabelText(paymentCopy.fields.name.label), "Ada Lovelace");
-    await user.type(screen.getByLabelText(paymentCopy.fields.email.label), "ada@example.com");
-    await user.click(screen.getByRole("button", { name: paymentCopy.checkout }));
+    await user.type(
+      screen.getByLabelText(paymentCopy.fields.name.label),
+      "Ada Lovelace",
+    );
+    await user.type(
+      screen.getByLabelText(paymentCopy.fields.email.label),
+      "ada@example.com",
+    );
+    await user.click(
+      screen.getByRole("button", { name: paymentCopy.checkout }),
+    );
 
     expect(screen.getByText(paymentCopy.processing)).toBeInTheDocument();
 
     await waitForLoader();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      `${paymentCopy.thanks} ada !`
+      `${paymentCopy.thanks} ada !`,
     );
     expect(screen.getByText("Pro")).toBeInTheDocument();
     expect(screen.getByText("ada@example.com")).toBeInTheDocument();
@@ -52,7 +60,9 @@ describe("Payment", () => {
 
   it("tells the app it's on the checkout section", () => {
     const onSection = vi.fn();
-    render(<Payment planId="basic" onSelectPlan={vi.fn()} onSection={onSection} />);
+    render(
+      <Payment planId="basic" onSelectPlan={vi.fn()} onSection={onSection} />,
+    );
 
     expect(onSection).toHaveBeenCalledWith("checkout");
   });

@@ -26,14 +26,21 @@ const timing = (duration, delay) => ({
 });
 
 // from: "left" | "right" | "top" | "bottom"; omit for a plain fade.
-export const fadeIn = ({ from, delay = 0, duration = DEFAULT_DURATION_MS } = {}) => ({
+export const fadeIn = ({
+  from,
+  delay = 0,
+  duration = DEFAULT_DURATION_MS,
+} = {}) => ({
   initial: { opacity: 0, ...(from ? START_OFFSET[from] : {}) },
   whileInView: { opacity: 1, x: 0, y: 0 },
   viewport,
   transition: { ...timing(duration, delay), ease: "easeOut" },
 });
 
-export const bounceIn = ({ delay = 0, duration = DEFAULT_DURATION_MS } = {}) => ({
+export const bounceIn = ({
+  delay = 0,
+  duration = DEFAULT_DURATION_MS,
+} = {}) => ({
   initial: { opacity: 0, scale: BOUNCE_SCALE[0] },
   whileInView: { opacity: 1, scale: BOUNCE_SCALE },
   viewport,

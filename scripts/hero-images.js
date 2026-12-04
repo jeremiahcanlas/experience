@@ -33,5 +33,7 @@ for (const input of inputs) {
     .resize({ width: PLACEHOLDER_WIDTH })
     .webp(PLACEHOLDER_WEBP)
     .toBuffer();
-  console.info(`${name}: data:image/webp;base64,${placeholder.toString("base64")}`);
+  console.info(
+    `${name}: data:image/webp;base64,${placeholder.toString("base64")}`,
+  );
 }

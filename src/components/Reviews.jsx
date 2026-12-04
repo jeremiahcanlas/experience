@@ -54,7 +54,10 @@ const Reviews = ({ ref, isMobile }) => (
           >
             <div
               className="stars"
-              aria-label={reviewsCopy.ratingLabel(review.rate, STAR_SLOTS.length)}
+              aria-label={reviewsCopy.ratingLabel(
+                review.rate,
+                STAR_SLOTS.length,
+              )}
             >
               <Stars rate={review.rate} />
             </div>

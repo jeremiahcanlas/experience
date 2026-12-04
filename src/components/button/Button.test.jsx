@@ -11,7 +11,10 @@ describe("Button", () => {
   it("renders a router link for `to`", () => {
     renderButton({ to: "/price" });
 
-    expect(screen.getByRole("link", { name: "Go" })).toHaveAttribute("href", "/price");
+    expect(screen.getByRole("link", { name: "Go" })).toHaveAttribute(
+      "href",
+      "/price",
+    );
   });
 
   it("opens `href` in a new tab without exposing this page to it", () => {
@@ -36,6 +39,9 @@ describe("Button", () => {
   it("keeps its own classes alongside the base one", () => {
     renderButton({ onClick: vi.fn(), className: "button-dark" });
 
-    expect(screen.getByRole("button", { name: "Go" })).toHaveClass("button", "button-dark");
+    expect(screen.getByRole("button", { name: "Go" })).toHaveClass(
+      "button",
+      "button-dark",
+    );
   });
 });

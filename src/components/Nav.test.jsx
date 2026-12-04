@@ -15,7 +15,8 @@ const renderNav = (section = SECTION.hero) => {
 
 const menuButton = () =>
   screen.getByRole("button", { name: /open menu|close menu/i });
-const menu = () => screen.queryByRole("navigation", { name: navCopy.menuLabel });
+const menu = () =>
+  screen.queryByRole("navigation", { name: navCopy.menuLabel });
 
 describe("Nav", () => {
   it("opens and closes the menu from the hamburger", async () => {
@@ -60,7 +61,11 @@ describe("Nav", () => {
     renderNav(SECTION.checkout);
     await userEvent.click(menuButton());
 
-    expect(screen.queryByRole("button", { name: navCopy.perks })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: navCopy.home })).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: navCopy.perks }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: navCopy.home }),
+    ).toBeInTheDocument();
   });
 });

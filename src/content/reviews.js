@@ -12,6 +12,7 @@ export const reviews = [
   {
     title: "Hyundai",
     rate: 5,
-    review: "Outstanding customer service and live stream quality is phenomenal",
+    review:
+      "Outstanding customer service and live stream quality is phenomenal",
   },
 ];

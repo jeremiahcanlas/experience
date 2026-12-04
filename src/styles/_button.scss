@@ -17,7 +17,12 @@
   cursor: pointer;
 
   // the dark fill slides in from the left on hover
-  background-image: linear-gradient(to right, $gray-900, $gray-800 50%, transparent 50%);
+  background-image: linear-gradient(
+    to right,
+    $gray-900,
+    $gray-800 50%,
+    transparent 50%
+  );
   background-size: 201% 100%;
   background-position: 100%;
   transition: all 0.5s cubic-bezier(0, 0, 0.23, 1);
