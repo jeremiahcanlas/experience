@@ -1,22 +1,51 @@
-@import "./typography";
-@import "./colors";
-@import "./helper";
-@import "./viewport";
+@use "helper";
+@use "viewport" as *;
 
-@import "./redirect";
-@import "./hero";
-@import "./sound";
-@import "./frontrow";
-@import "./perks";
-@import "./reviews";
-@import "./footer";
-@import "./button";
-@import "./nav";
-@import "./payment";
-@import "./price";
+@use "redirect";
+@use "hero";
+@use "sound";
+@use "frontrow";
+@use "perks";
+@use "reviews";
+@use "footer";
+@use "button";
+@use "nav";
+@use "payment";
+@use "price";
 
 html {
   overflow-x: hidden;
+  // reserve the scrollbar's space so hiding it doesn't shift the layout
+  scrollbar-gutter: stable;
+}
+
+// The landing page snaps one full-screen section at a time; other pages
+// scroll freely.
+html:has(.landing) {
+  scroll-snap-type: y mandatory;
+
+  .landing > * {
+    scroll-snap-align: start;
+  }
+
+  // the footer is shorter than the screen, so align its bottom edge
+  .footer {
+    scroll-snap-align: end;
+  }
+}
+
+// The page behind the open nav menu doesn't scroll. .nav-cover only exists
+// while the menu is open (or animating closed). Snapping is paused too:
+// Chrome's snap-aware keyboard scrolling ignores overflow: hidden. This must
+// come after the snap rule above to override it.
+html:has(.nav-cover) {
+  overflow: hidden;
+  scroll-snap-type: none;
+}
+
+// placeholder while a lazily loaded page downloads (see App.jsx)
+.page-loading {
+  min-height: $full-screen-height;
 }
 
 body {
@@ -25,11 +54,9 @@ body {
   margin: 0px;
   padding: 0px;
   position: relative;
-  overflow-y: auto;
 
-  .app-main {
+  .app {
     position: relative;
-    // border: 3px solid red;
   }
 
   a,

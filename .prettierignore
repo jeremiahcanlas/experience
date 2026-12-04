@@ -1,0 +1,5 @@
+# generated, binary or editor-owned; everything in .gitignore is skipped too
+package-lock.json
+src/assets/
+public/
+.vscode/

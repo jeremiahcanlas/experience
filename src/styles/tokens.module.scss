@@ -1,0 +1,11 @@
+// Exposes design tokens to JavaScript (import tokens from "./tokens.module.scss").
+// The values themselves live in _colors.scss and _viewport.scss.
+@use "colors" as *;
+@use "viewport" as *;
+
+:export {
+  yellow: $yellow;
+  green: $green;
+  red: $red;
+  screenLgMin: $screen-lg-min;
+}

@@ -1,7 +1,37 @@
-@import url('https://fonts.googleapis.com/css2?family=Work+Sans&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+@use "colors" as *;
+@use "viewport" as *;
 
-$font: 'Work Sans', sans-serif;
-$bold: 'Roboto', sans-serif;
-$logo: 'Anton', sans-serif;
+// Roboto Black (latin) with overlapping contours merged, made with fontTools'
+// removeOverlaps. The stock Roboto is built from overlapping shapes, which
+// -webkit-text-stroke draws as lines inside the letters of .fancy headings.
+// Licensed under the SIL Open Font License; see ../assets/fonts/OFL.txt.
+@font-face {
+  font-family: "Roboto Outline";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("../assets/fonts/roboto-outline-latin-900.woff2") format("woff2");
+}
+
+// Anton and Work Sans are bundled from @fontsource (imported in main.jsx).
+// Work Sans is the variable version: one file covers every weight.
+$font: "Work Sans Variable", sans-serif;
+$bold: "Roboto Outline", sans-serif;
+$logo: "Anton", sans-serif;
+
+// White body text on the full-screen photo and video sections, shared by
+// their taglines and button labels.
+@mixin light-body-text {
+  color: $white;
+  font-family: $font;
+  font-size: 0.8rem;
+  letter-spacing: 3.2px;
+
+  @include md {
+    font-size: 1em;
+  }
+
+  @include lg {
+    font-size: 1.2rem;
+  }
+}

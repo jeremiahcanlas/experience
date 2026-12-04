@@ -1,5 +1,9 @@
+@use "colors" as *;
+@use "typography" as *;
+@use "viewport" as *;
+
 .perks-container {
-  min-height: 100vh;
+  min-height: $full-screen-height;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -7,28 +11,10 @@
   align-content: center;
   justify-content: center;
 
-  @include md {
-    min-height: 100vh;
-  }
-
-  .black-content {
+  .perks-content {
     display: flex;
     flex-direction: column;
     padding: 0 1rem;
-
-    // h1 {
-    //     font-family: $font;
-    //     margin-top: 5rem;
-    //     color: white;
-    //     letter-spacing: 7px;
-    //     font-size: 2rem;
-
-    //     @include md {
-    //         font-size: 3rem;
-    //         margin-bottom: 3rem;
-    //         margin-left: 5rem;
-    //     }
-    // }
 
     .perks {
       display: flex;
@@ -43,7 +29,7 @@
         padding: 2rem 0;
 
         .border {
-          border-bottom: 0.15rem solid white;
+          border-bottom: 0.15rem solid $white;
           width: 5vw;
           padding: 0 5rem;
         }
@@ -63,7 +49,7 @@
         }
 
         p {
-          color: white;
+          color: $white;
           font-weight: 500;
           letter-spacing: 3.5px;
           font-size: 0.8rem;

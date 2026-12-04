@@ -1,6 +1,10 @@
+@use "colors" as *;
+@use "typography" as *;
+@use "viewport" as *;
+
 .sound-container {
   position: relative;
-  height: 100vh;
+  height: $full-screen-height;
   width: 100%;
   background-color: $blue;
   display: flex;
@@ -12,31 +16,26 @@
     flex-direction: row;
   }
 
-  .superior {
+  .sound-intro {
     margin-top: 3rem;
     padding: 0 1rem;
     text-align: left;
 
     @include md {
       margin: 0;
-      padding: none;
+      padding: 0;
     }
 
-    h1 {
+    h2 {
       font-size: 2rem;
-      // color: white;
       font-family: $bold;
       letter-spacing: 7px;
-      margin-bottom: 0;
+      margin: 0.67em 0 0;
       cursor: default;
 
       -webkit-text-stroke: 0.05em $yellow;
       color: transparent;
       background-clip: text;
-
-      @include lg {
-        font-size: rem;
-      }
     }
 
     p {
@@ -47,22 +46,13 @@
       margin-bottom: 2rem;
       max-width: 80vw;
       cursor: default;
-      color: white;
+      color: $white;
 
       @include lg {
         font-size: 1.2rem;
         max-width: unset;
       }
     }
-
-    // a {
-    //     left: 30%;
-    //     font-family: $font;
-
-    //     @include md {
-    //         left:6%;
-    //     }
-    // }
   }
 
   .speakers {
@@ -81,6 +71,15 @@
         width: 200px;
       }
     }
+
+    // the two speakers sit at staggered heights
+    .speaker-high {
+      margin-bottom: 6rem;
+    }
+
+    .speaker-low {
+      margin-top: 6rem;
+    }
   }
 
   .scroll {
@@ -89,16 +88,15 @@
     bottom: 7em;
     font-family: $font;
     text-align: center;
-    color: black;
+    color: $black;
     margin-bottom: 1rem;
     opacity: 1;
-    // text-shadow: 0px 0px 3px white;
 
     @include md {
       bottom: 0;
     }
 
-    i {
+    .icon {
       font-size: 1.4em;
 
       @include lg {
