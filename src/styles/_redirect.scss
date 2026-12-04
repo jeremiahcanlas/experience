@@ -1,5 +1,9 @@
+@use "colors" as *;
+@use "typography" as *;
+@use "viewport" as *;
+
 .redirect-page {
-  height: 100vh;
+  height: 100svh;
   background-color: $black;
   display: flex;
   flex-direction: column;

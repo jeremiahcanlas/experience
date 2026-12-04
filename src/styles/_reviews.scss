@@ -1,5 +1,9 @@
-.blue {
-  height: 100vh;
+@use "colors" as *;
+@use "typography" as *;
+@use "viewport" as *;
+
+.reviews-section {
+  height: 100svh;
   width: 100%;
   background-color: $yellow;
   display: flex;
@@ -20,12 +24,11 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    // min-width:35rem;
 
-    h1 {
+    h2 {
       font-family: $bold;
       letter-spacing: 7px;
-      margin-left: 1.2rem;
+      margin: 0.67em 0 0.67em 1.2rem;
       font-size: 1.5rem;
       cursor: default;
 
@@ -51,13 +54,13 @@
       .review {
         padding: 0 1.2rem;
         margin: 1rem 0;
-        // max-width: 18rem;
 
         @include md {
           margin: 0.5em 0;
         }
 
         h3 {
+          text-transform: uppercase;
           color: $red;
           font-size: 0.8rem;
           font-family: $font;
@@ -73,15 +76,12 @@
         }
 
         .stars {
-          i {
+          .icon {
             margin: 0 0.2rem;
+            font-size: 0.8rem;
 
-            &::before {
-              font-size: 0.8rem;
-
-              @include md {
-                font-size: 1rem;
-              }
+            @include md {
+              font-size: 1rem;
             }
           }
         }

@@ -1,25 +1,30 @@
+@use "colors" as *;
+@use "typography" as *;
+@use "viewport" as *;
+
 .nav {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   width: 100%;
-  height: 8vh;
+  height: 8svh;
   z-index: 2;
   position: fixed;
 
   .hamburger {
     z-index: 3;
-    color: white;
+    color: $white;
+    opacity: 0.8;
     margin: 1.5rem 2rem;
     cursor: pointer;
 
-    i {
-      &::before {
-        font-size: 2rem;
+    // sized to the glyph, so the whole icon is the click target
+    .icon {
+      width: auto;
+      font-size: 2rem;
 
-        @include md {
-          font-size: 2.1rem;
-        }
+      @include md {
+        font-size: 2.1rem;
       }
     }
   }
@@ -27,20 +32,18 @@
   .nav-brand {
     letter-spacing: 6px;
     font-family: $logo;
-    cursor: point;
+    cursor: pointer;
     margin: 1rem 2rem;
     opacity: 0.8;
-    text-decoration: none !important;
 
     span {
-      text-decoration: none;
-      color: white;
+      color: $white;
       font-size: 2rem;
     }
   }
 
   .nav-cover {
-    background: black;
+    background: $black;
     position: absolute;
     display: flex;
     justify-content: center;
@@ -48,17 +51,12 @@
     top: 0;
     right: 0;
     z-index: -10;
-    opacity: 1;
     width: 100%;
-    height: 100vh;
+    height: 100svh;
 
     .dropdown {
       z-index: 110;
       list-style-type: none;
-      // display: flex;
-      // flex-direction: column;
-      // justify-content: center;
-      // align-content: center;
       text-align: center;
       margin: auto auto;
       display: block;
@@ -72,19 +70,20 @@
         font-family: $bold;
         z-index: 999;
 
-        a {
+        a,
+        button {
           margin: 0;
           font-size: 3rem;
           text-decoration: none;
-          -webkit-text-stroke: 0.02em white;
+          -webkit-text-stroke: 0.02em $white;
           color: transparent;
           cursor: pointer;
           background-clip: text;
           -webkit-text-fill-color: transparent;
           background-image: linear-gradient(
             to right,
-            white,
-            white 50%,
+            $white,
+            $white 50%,
             transparent 50%
           );
           background-size: 200% 100%;
@@ -99,16 +98,20 @@
           }
         }
 
-        a:hover {
-          color: white;
+        a:hover,
+        button:hover {
+          color: $white;
           background-position: 0%;
         }
       }
+    }
+  }
 
-      .tryItBtn {
-        margin: 6rem auto 1rem auto;
-        font-family: $font;
-      }
+  // on light pages (checkout)
+  &.nav-dark {
+    .nav-brand span,
+    .hamburger {
+      color: $black;
     }
   }
 }

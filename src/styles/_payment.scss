@@ -1,31 +1,27 @@
+@use "colors" as *;
+@use "typography" as *;
+@use "viewport" as *;
+
 .payment {
-  // scroll-snap-align: start;
   max-width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  // margin: 0 auto;
   padding: 4rem 3rem;
-  // height: 100%;
-
-  // @include md {
-  //   height: 100vh;
-  //   // padding: 4rem 6rem;
-  // }
 
   h1 {
     letter-spacing: 7px;
     margin-bottom: 3rem;
     font-family: $bold;
-    -webkit-text-stroke: 0.06em black;
+    -webkit-text-stroke: 0.06em $black;
   }
 
   .payment-form {
     font-family: $font;
 
     input:invalid {
-      border: 0.2em solid red;
+      border: 0.2em solid $red;
     }
 
     .tiers {
@@ -52,27 +48,35 @@
           font-weight: 700;
           margin: 0.2rem 0;
           letter-spacing: 3.7px;
+          text-transform: uppercase;
 
           @include md {
             margin: 0 1rem;
-          }
-
-          i {
-            margin-right: 0.2rem;
-            &::before {
-              max-width: 0.5rem;
-            }
           }
 
           input {
             margin: 0 0.5rem 0 0;
             max-width: 1rem;
           }
+
+          // the selected plan shows a filled dot in place of its radio
+          .icon {
+            display: none;
+            margin-right: 0.2rem;
+          }
+
+          input:checked {
+            display: none;
+          }
+
+          input:checked + .icon {
+            display: inline-block;
+          }
         }
       }
     }
 
-    //only part 2 & 3 of the form
+    // billing and card details, side by side on wider screens
     .credentials {
       display: flex;
       flex-direction: column;
@@ -93,38 +97,45 @@
         }
       }
 
-      span {
+      .billing,
+      .credit {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .field {
+        display: inline-block;
         overflow: hidden;
         height: 4rem;
 
         input {
-          border: 1px solid black;
+          border: 1px solid $black;
           width: 80%;
           height: 40%;
-          // padding: 0;
-          // margin: 0;
 
           @include md {
             max-width: 80%;
           }
 
           &:focus {
-            outline: none;
             border-bottom: 3px solid $yellow;
           }
         }
-        .invalid {
-          border: 2px solid red !important;
-        }
-
-        .valid {
-          border: 2px solid $green !important;
+        // after the :focus rule above so the error border wins
+        input.invalid {
+          border: 2px solid $red;
         }
 
         label {
+          display: block;
           font-size: 0.7rem;
           font-weight: 600;
           margin-bottom: 0.4rem;
+        }
+
+        .field-error {
+          margin: 0;
+          font-size: 0.5em;
         }
       }
 
@@ -134,7 +145,7 @@
         }
       }
 
-      // two input in a div that has row flex**
+      // two fields that share a row on wider screens
       .split {
         display: flex;
         flex-direction: column;
@@ -144,14 +155,7 @@
           flex-direction: row;
         }
 
-        span {
-          // &:last-child{
-
-          //     @include md {
-          //         margin-left: auto;
-          //     }
-          // }
-
+        .field {
           input {
             width: 40%;
 
@@ -173,7 +177,7 @@
       }
 
       span {
-        color: #2f1fe9;
+        color: $link;
         font-weight: 600;
         cursor: pointer;
       }
@@ -186,11 +190,10 @@
 
   .loader {
     margin: auto;
-    // padding: auto 0;
     display: flex;
     align-content: center;
     justify-content: center;
-    height: 100vh;
+    height: 100svh;
     text-align: center;
 
     .loader-content {
@@ -208,13 +211,13 @@
   }
 
   .confirmation-page {
-    min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-content: center;
 
-    i {
+    .icon {
       font-size: 2em;
       margin-bottom: 0.5em;
     }
@@ -232,6 +235,10 @@
       }
     }
 
+    .membership-tier {
+      text-transform: uppercase;
+    }
+
     p {
       font-family: $font;
     }
@@ -242,15 +249,8 @@
     }
 
     .confirm-btn {
-      // margin-top: 2em;
       font-family: $font;
       margin: 2em auto 0 auto;
     }
-  }
-
-  .payment-btn {
-    border: none;
-    padding: 0;
-    background-color: white;
   }
 }

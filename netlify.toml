@@ -1,0 +1,5 @@
+# Netlify build settings. These override the ones in the Netlify UI.
+# The Node version comes from .nvmrc.
+[build]
+  command = "npm run build"
+  publish = "dist"

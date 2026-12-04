@@ -1,5 +1,7 @@
+@use "colors" as *;
+
 .fancy {
-  -webkit-text-stroke: 0.03em white;
+  -webkit-text-stroke: 0.03em $white;
   color: transparent;
   background-clip: text;
 }
@@ -15,6 +17,26 @@
   ); /* Chrome10+,Safari5.1+ */
   -webkit-background-clip: text;
   background-clip: text;
-  // text-shadow: 0px 0px 10px white;
-  color: rgba(0, 0, 0, 0.8);
+  color: rgba($black, 0.8);
+}
+
+// strips browser button styling so a <button> can look like plain content
+.reset-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+// Font Awesome's icon sizing: 1em tall in a 1.25em-wide box, on the baseline
+.icon {
+  display: inline-block;
+  height: 1em;
+  width: 1.25em;
+  vertical-align: -0.125em;
+  overflow: visible;
 }
