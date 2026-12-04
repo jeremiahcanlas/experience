@@ -1,5 +1,7 @@
 # Netlify build settings. These override the ones in the Netlify UI.
 # The Node version comes from .nvmrc.
 [build]
-  command = "npm run build"
+  # URL is Netlify's address for the site (the custom domain, if one is set).
+  # index.html uses it to build absolute link-preview URLs; see .env.
+  command = "VITE_SITE_URL=$URL/ npm run build"
   publish = "dist"
