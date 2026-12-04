@@ -1,35 +1,33 @@
-//breakpoints
+// Breakpoints (min widths). screen-lg-min is also exported to JS through
+// tokens.module.scss.
 $screen-sm-min: 688px;
 $screen-md-min: 768px;
 $screen-lg-min: 900px;
 
-//landscape
+// phones held sideways have very little height
 $screen-mobile-landscape: 400px;
 
-// Small devices
 @mixin sm {
-  @media (min-width: #{$screen-sm-min}) {
+  @media (width >= #{$screen-sm-min}) {
     @content;
   }
 }
 
-// Medium devices
 @mixin md {
-  @media (min-width: #{$screen-md-min}) {
+  @media (width >= #{$screen-md-min}) {
     @content;
   }
 }
 
-// Large devices
 @mixin lg {
-  @media (min-width: #{$screen-lg-min}) {
+  @media (width >= #{$screen-lg-min}) {
     @content;
   }
 }
 
-//mobile landscape
+// mobile landscape
 @mixin ls {
-  @media (max-height: #{$screen-mobile-landscape}) {
+  @media (height <= #{$screen-mobile-landscape}) {
     @content;
   }
 }
