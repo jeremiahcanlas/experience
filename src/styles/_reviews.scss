@@ -3,7 +3,7 @@
 @use "viewport" as *;
 
 .reviews-section {
-  height: 100svh;
+  height: $full-screen-height;
   width: 100%;
   background-color: $yellow;
   display: flex;

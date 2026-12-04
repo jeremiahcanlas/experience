@@ -12,7 +12,7 @@
   padding: 5rem 0;
 
   @include lg {
-    height: 100svh;
+    height: $full-screen-height;
     padding: 1rem 0 5rem 0;
   }
 

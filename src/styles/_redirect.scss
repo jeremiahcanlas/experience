@@ -3,7 +3,7 @@
 @use "viewport" as *;
 
 .redirect-page {
-  height: 100svh;
+  height: $full-screen-height;
   background-color: $black;
   display: flex;
   flex-direction: column;

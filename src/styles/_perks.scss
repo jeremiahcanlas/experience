@@ -3,7 +3,7 @@
 @use "viewport" as *;
 
 .perks-container {
-  min-height: 100svh;
+  min-height: $full-screen-height;
   width: 100%;
   display: flex;
   flex-direction: column;

@@ -1,4 +1,5 @@
 @use "helper";
+@use "viewport" as *;
 
 @use "redirect";
 @use "hero";
@@ -44,7 +45,7 @@ html:has(.nav-cover) {
 
 // placeholder while a lazily loaded page downloads (see App.jsx)
 .page-loading {
-  min-height: 100svh;
+  min-height: $full-screen-height;
 }
 
 body {

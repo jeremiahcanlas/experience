@@ -7,6 +7,13 @@ $screen-lg-min: 900px;
 // phones held sideways have very little height
 $screen-mobile-landscape: 400px;
 
+// Height of a full-screen section. lvh is the screen height with the mobile
+// browser toolbars hidden, so sections still fill the screen after the
+// toolbars slide away during scrolling (svh would leave a gap below them, and
+// dvh resizes every section while the toolbars move). While the toolbars are
+// showing, the bottom of a section sits behind them.
+$full-screen-height: 100lvh;
+
 @mixin sm {
   @media (width >= #{$screen-sm-min}) {
     @content;
