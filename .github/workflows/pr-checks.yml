@@ -1,0 +1,19 @@
+# Lint, format check, tests and build on every pull request and every push to
+# master, plus a review of new dependencies on pull requests. The steps live in
+# jeremiahcanlas/dependency-watch. Netlify builds and deploys the site itself
+# (see netlify.toml).
+name: PR checks
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch: # lets you run it by hand from the Actions tab
+
+jobs:
+  pr-checks:
+    permissions:
+      contents: read
+    uses: jeremiahcanlas/dependency-watch/.github/workflows/pr-checks.yml@main
+    with:
+      scripts: lint format:check test build
