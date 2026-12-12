@@ -29,7 +29,12 @@
     min-height: min($full-screen-height, 760px);
     box-sizing: border-box;
     padding: 5rem 1.5rem;
-    background: linear-gradient(90deg, rgba($navy, 0.92) 0%, rgba($navy, 0.75) 45%, rgba($navy, 0.2) 100%);
+    background: linear-gradient(
+      90deg,
+      rgba($navy, 0.92) 0%,
+      rgba($navy, 0.75) 45%,
+      rgba($navy, 0.2) 100%
+    );
 
     @include lg {
       padding: 6rem max(2rem, calc((100% - 1280px) / 2 + 2rem));

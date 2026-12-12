@@ -1,5 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import Payment from "./Payment";
 import { paymentCopy } from "../content/copy";
@@ -29,7 +30,12 @@ describe("Payment", () => {
 
   it("goes from loader, to form, to processing, to the confirmation", async () => {
     const user = userEvent.setup({ delay: null });
-    render(<Payment planId="pro" onSelectPlan={vi.fn()} onSection={vi.fn()} />);
+    render(
+      <Payment planId="pro" onSelectPlan={vi.fn()} onSection={vi.fn()} />,
+      {
+        wrapper: MemoryRouter,
+      },
+    );
 
     expect(
       screen.getByText(paymentCopy.addingMembership("Pro")),
