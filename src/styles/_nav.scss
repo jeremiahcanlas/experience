@@ -6,44 +6,66 @@
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
   width: 100%;
-  height: 8svh;
+  padding: 0 1.5rem;
+  height: 5rem;
   z-index: 2;
   position: fixed;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+
+  @include lg {
+    padding: 0 2rem;
+  }
+
+  // a solid navy bar with the livery's yellow edge once the hero is behind
+  &.nav-solid {
+    background: $navy;
+    box-shadow: inset 0 -4px 0 $yellow;
+  }
+
+  // phones: the hero's top is a yellow panel, so the brand and menu go navy
+  &.nav-over-hero {
+    @media (width < #{$screen-lg-min}) {
+      .nav-brand span,
+      .hamburger {
+        color: $navy;
+      }
+    }
+  }
 
   .hamburger {
     z-index: 3;
     color: $white;
-    opacity: 0.8;
-    margin: 1.5rem 2rem;
     cursor: pointer;
 
     // sized to the glyph, so the whole icon is the click target
     .icon {
       width: auto;
-      font-size: 2rem;
+      font-size: 1.75rem;
+    }
 
-      @include md {
-        font-size: 2.1rem;
-      }
+    &:hover {
+      color: $yellow;
     }
   }
 
   .nav-brand {
-    letter-spacing: 6px;
+    letter-spacing: 3px;
     font-family: $logo;
     cursor: pointer;
-    margin: 1rem 2rem;
-    opacity: 0.8;
 
     span {
       color: $white;
-      font-size: 2rem;
+      font-size: 1.75rem;
     }
   }
 
   .nav-cover {
-    background: $black;
+    background: $navy;
     position: absolute;
     display: flex;
     justify-content: center;
@@ -53,65 +75,50 @@
     z-index: -10;
     width: 100%;
     height: $full-screen-height;
+    // the three livery stripes down the right-hand side of the open menu
+    background-image: linear-gradient(
+      100deg,
+      transparent 0 70%,
+      $yellow 70% 82%,
+      transparent 82% 84%,
+      $white 84% 88%,
+      transparent 88% 90%,
+      $red 90% 94%,
+      transparent 94%
+    );
 
     .dropdown {
-      z-index: 110;
       list-style-type: none;
       text-align: center;
-      margin: auto auto;
+      margin: auto;
       display: block;
       width: 100%;
       padding: 0;
 
       .nav-item {
-        font-size: 3rem;
         margin-bottom: 1rem;
-        letter-spacing: 4.7px;
-        font-family: $bold;
-        z-index: 999;
 
         a,
         button {
           margin: 0;
-          font-size: 3rem;
-          text-decoration: none;
-          -webkit-text-stroke: 0.02em $white;
-          color: transparent;
+          display: inline-block;
+          font-family: $logo;
+          font-size: 3.5rem;
+          letter-spacing: 2px;
+          line-height: 1.1;
+          color: $white;
+          transform: skewX(-8deg);
+          transition: color 0.2s ease;
           cursor: pointer;
-          background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-image: linear-gradient(
-            to right,
-            $white,
-            $white 50%,
-            transparent 50%
-          );
-          background-size: 200% 100%;
-          background-position: 100%;
-          transition: all 0.5s cubic-bezier(0, 0, 0.23, 1);
-
-          &::after {
-            -webkit-text-stroke: 0px;
-            -webkit-text-fill-color: transparent;
-            transform: translate(-40px, 8px);
-            letter-spacing: 2px;
-          }
         }
 
         a:hover,
-        button:hover {
-          color: $white;
-          background-position: 0%;
+        button:hover,
+        a:focus-visible,
+        button:focus-visible {
+          color: $yellow;
         }
       }
-    }
-  }
-
-  // on light pages (checkout)
-  &.nav-dark {
-    .nav-brand span,
-    .hamburger {
-      color: $black;
     }
   }
 }

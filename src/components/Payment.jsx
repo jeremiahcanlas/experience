@@ -70,7 +70,11 @@ const Payment = ({ planId, onSelectPlan, onSection }) => {
     ),
     [STEP.processing]: <PaymentLoader message={paymentCopy.processing} />,
     [STEP.confirmed]: (
-      <OrderConfirmation order={order} planName={selectedPlan.tier} />
+      <OrderConfirmation
+        order={order}
+        planName={selectedPlan.tier}
+        planSummary={selectedPlan.summary}
+      />
     ),
   };
 

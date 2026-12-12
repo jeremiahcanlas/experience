@@ -1,56 +1,80 @@
 @use "colors" as *;
+@use "typography" as *;
 
+// Square, solid livery buttons. The default is yellow on navy; .button-outline
+// is a white outline, .button-dark is navy for yellow or white backgrounds.
 .button {
-  color: $white;
-  text-transform: uppercase;
-  padding: 1rem 2rem;
-  border: 1px solid $white;
-  border-radius: 1em;
-  opacity: 0.5;
-  max-width: 10rem;
-  max-height: 5rem;
-  text-align: center;
-  display: block;
+  display: inline-block;
   // <button> defaults to border-box; content-box sizes links and buttons alike
   box-sizing: content-box;
-  background-color: transparent;
+  padding: 1rem 1.75rem;
+  border: 2px solid $yellow;
+  background: $yellow;
+  color: $navy;
+  font-family: $font;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
   cursor: pointer;
-
-  // the dark fill slides in from the left on hover
-  background-image: linear-gradient(
-    to right,
-    $gray-900,
-    $gray-800 50%,
-    transparent 50%
-  );
-  background-size: 201% 100%;
-  background-position: 100%;
-  transition: all 0.5s cubic-bezier(0, 0, 0.23, 1);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 
   .button-label {
     display: block;
     margin: 0;
     cursor: inherit;
-    transition: all 0.6s cubic-bezier(0, 0, 0.23, 1);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: $white;
+    border-color: $white;
+    color: $navy;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $red;
+    outline-offset: 3px;
   }
 }
 
-.button:hover {
-  background-position: 0%;
-  opacity: 1;
-  border: 1px solid $yellow;
+.button-outline {
+  background: transparent;
+  border-color: $white;
+  color: $white;
 
-  .button-label {
-    color: $yellow;
+  &:hover,
+  &:focus-visible {
+    background: $white;
+    color: $navy;
   }
 }
 
-// for buttons on light backgrounds; the border stays dark on hover too
 .button-dark {
-  color: $black;
+  background: $navy;
+  border-color: $navy;
+  color: $white;
 
-  &,
-  &:hover {
-    border-color: $black;
+  &:hover,
+  &:focus-visible {
+    background: $red;
+    border-color: $red;
+    color: $white;
+  }
+}
+
+.button-dark-outline {
+  background: transparent;
+  border-color: $navy;
+  color: $navy;
+
+  &:hover,
+  &:focus-visible {
+    background: $navy;
+    color: $white;
   }
 }

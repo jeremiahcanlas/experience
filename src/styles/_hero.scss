@@ -2,80 +2,176 @@
 @use "typography" as *;
 @use "viewport" as *;
 
+// Phones: navy text on a yellow panel, with the photo as a strip below it
+// under a slanted yellow, white and red edge. From lg up: the photo fills the
+// hero, the stripes run down the middle and the cut-out car sits on top.
 .hero-container {
-  display: flex;
-  height: $full-screen-height;
-  width: 100%;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
   margin: 0;
-  overflow: clip; // keeps the scaled-up blurred placeholder inside the hero
+  overflow: clip; // keeps the stripes and the blurred placeholder inside
+  background: $yellow;
+  color: $navy;
+  border-bottom: 12px solid $navy;
 
-  .image {
-    position: absolute;
-    height: $full-screen-height;
-    width: 100%;
-    object-fit: cover;
-    z-index: -1;
+  @include lg {
+    display: block;
+    min-height: max(#{$full-screen-height}, 720px);
+    background: $navy;
+    color: $white;
   }
 
-  // blurred low-res preview shown until .image has loaded
+  .hero-art {
+    position: relative;
+    order: 2;
+    height: 360px;
+    overflow: clip;
+
+    @include lg {
+      position: absolute;
+      inset: 0;
+      height: auto;
+    }
+  }
+
+  // the photo and the cut-out car share one frame, so they always line up
+  .hero-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 95% 80%;
+
+    @include lg {
+      object-position: 30% 60%;
+    }
+  }
+
+  // blurred low-res preview shown until the photo has loaded
   .image-placeholder {
     position: absolute;
     inset: 0;
     background-size: cover;
-    background-position: center;
+    background-position: 95% 80%;
     filter: blur(24px);
     transform: scale(1.1);
-    z-index: -2;
+
+    @include lg {
+      background-position: 30% 60%;
+    }
   }
 
-  .main {
+  .hero-shade {
     position: absolute;
-    text-align: center;
+    inset: 0;
+    background: linear-gradient(
+      170deg,
+      $yellow 0 10%,
+      $white 10% 12.5%,
+      $red 12.5% 15.5%,
+      rgba($yellow, 0) 15.5%
+    );
+
+    @include lg {
+      background: linear-gradient(
+        90deg,
+        rgba($navy, 0.92) 0%,
+        rgba($navy, 0.75) 32%,
+        rgba($navy, 0) 62%
+      );
+    }
+  }
+
+  .hero-stripes {
+    display: none;
+
+    @include lg {
+      display: flex;
+      position: absolute;
+      left: 52%;
+      top: -10%;
+      height: 120%;
+      width: 320px;
+    }
+  }
+
+  .hero-content {
+    position: relative;
+    order: 1;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    background-color: rgba($black, 0.6);
+    gap: 1.5rem;
+    // clears the fixed nav bar
+    padding: 6.5rem 1.5rem 1.5rem;
+
+    @include lg {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10rem 2rem 6rem;
+      box-sizing: border-box;
+
+      > * {
+        max-width: 560px;
+      }
+    }
 
     h1 {
-      font-family: $bold;
-      font-size: 2rem;
-      letter-spacing: 5px;
-      padding: 0 1rem;
+      margin: 0;
+      font-size: clamp(80px, 10vw, 150px);
+      line-height: 0.88;
 
-      color: $gray-800;
-      cursor: default;
+      .accent {
+        color: $red;
 
-      @include md {
-        font-size: 2em;
+        @include lg {
+          color: $yellow;
+        }
       }
+    }
+
+    .hero-tagline {
+      margin: 0;
+      max-width: 420px;
+      font-family: $font;
+      font-size: 1.0625rem;
+      font-weight: 500;
+      line-height: 1.55;
 
       @include lg {
-        font-size: 3rem;
+        font-size: 1.1875rem;
+        font-weight: 400;
+        color: $mist;
       }
     }
 
-    p {
-      @include light-body-text;
-      margin-bottom: 2rem;
-      padding: 0 1rem;
-      cursor: default;
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
 
-      @include md {
-        padding: 0;
+    // navy buttons on the yellow phone panel, livery ones on the photo
+    .hero-cta {
+      @media (width < #{$screen-lg-min}) {
+        background: $navy;
+        border-color: $navy;
+        color: $white;
       }
     }
 
-    .button-label {
-      @include light-body-text;
-      // a wider button on phones
-      padding: 0 1rem;
+    .hero-secondary {
+      @media (width < #{$screen-lg-min}) {
+        border-color: $navy;
+        color: $navy;
 
-      @include md {
-        padding: 0;
+        &:hover,
+        &:focus-visible {
+          background: $navy;
+          color: $white;
+        }
       }
     }
   }

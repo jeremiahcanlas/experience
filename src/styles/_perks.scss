@@ -2,68 +2,58 @@
 @use "typography" as *;
 @use "viewport" as *;
 
+// Yellow band with three perks side by side from lg up.
 .perks-container {
-  min-height: $full-screen-height;
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  background-color: $black;
-  align-content: center;
-  justify-content: center;
+  background: $yellow;
+  color: $navy;
 
   .perks-content {
-    display: flex;
-    flex-direction: column;
-    padding: 0 1rem;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+    box-sizing: border-box;
 
-    .perks {
-      display: flex;
-      flex-direction: column;
-      margin: 0 auto;
+    @include lg {
+      padding: 5rem 2rem;
+    }
+  }
 
-      @include lg {
-        flex-direction: row;
-      }
+  .perks {
+    display: grid;
+    gap: 2.5rem;
 
-      .perk {
-        padding: 2rem 0;
+    @include lg {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+    }
+  }
 
-        .border {
-          border-bottom: 0.15rem solid $white;
-          width: 5vw;
-          padding: 0 5rem;
-        }
+  .perk {
+    .border {
+      width: 3rem;
+      height: 6px;
+      transform: skewX(-24deg);
+      background: $navy;
+      border: 0;
+    }
 
-        h3 {
-          font-size: 1rem;
-          letter-spacing: 5.1px;
-          font-family: $font;
+    h3 {
+      margin: 1rem 0 0.5rem;
+      font-family: $logo;
+      font-weight: normal;
+      font-size: 1.75rem;
+      line-height: 1.05;
+      text-transform: uppercase;
+      color: $navy;
+    }
 
-          @include md {
-            font-size: 1em;
-          }
-
-          @include lg {
-            font-size: 1.8rem;
-          }
-        }
-
-        p {
-          color: $white;
-          font-weight: 500;
-          letter-spacing: 3.5px;
-          font-size: 0.8rem;
-          font-family: $font;
-
-          @include md {
-            font-size: 0.8em;
-          }
-
-          @include lg {
-            font-size: 1.2rem;
-          }
-        }
-      }
+    p {
+      margin: 0;
+      font-family: $font;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: $navy;
     }
   }
 }

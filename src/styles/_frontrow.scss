@@ -2,10 +2,14 @@
 @use "typography" as *;
 @use "viewport" as *;
 
+// The rally video under a navy wash, heading on the left.
 .front-row {
   position: relative;
-  height: $full-screen-height;
+  min-height: min($full-screen-height, 760px);
   width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: $navy;
 
   .front-row-video {
     display: block;
@@ -13,52 +17,40 @@
     width: 100%;
     height: 100%;
     position: absolute;
+    inset: 0;
     z-index: -1;
-
-    @include md {
-      left: 0;
-    }
   }
 
   .content {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-content: center;
-    height: $full-screen-height;
-    max-width: 100%;
-    z-index: 1;
-    background-color: rgba($black, 0.7);
-    padding: 0 1rem;
-    text-align: left;
+    align-items: flex-start;
+    min-height: min($full-screen-height, 760px);
+    box-sizing: border-box;
+    padding: 5rem 1.5rem;
+    background: linear-gradient(90deg, rgba($navy, 0.92) 0%, rgba($navy, 0.75) 45%, rgba($navy, 0.2) 100%);
 
-    @include md {
-      padding: 0 5rem;
+    @include lg {
+      padding: 6rem max(2rem, calc((100% - 1280px) / 2 + 2rem));
     }
 
     h2 {
-      font-size: 2rem;
-      letter-spacing: 7px;
-      font-family: $bold;
-      margin: 0.67em 0;
-
-      @include md {
-        font-size: 2em;
-      }
-
-      @include lg {
-        font-size: 3rem;
-      }
+      margin: 0;
+      color: $white;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      line-height: 0.95;
+      max-width: 12ch;
     }
 
     p {
-      @include light-body-text;
-      margin-bottom: 2rem;
+      margin: 1.25rem 0 2rem;
+      max-width: 32rem;
+      color: $mist;
+      font-family: $font;
+      font-size: 1.125rem;
+      line-height: 1.55;
       cursor: default;
-    }
-
-    .button-label {
-      @include light-body-text;
     }
   }
 }

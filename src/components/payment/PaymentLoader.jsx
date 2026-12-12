@@ -1,14 +1,25 @@
 import * as m from "motion/react-m";
-import loaderAnimation from "../../assets/images/loader-cat.webp";
-import { paymentCopy } from "../../content/copy";
 import { fadeIn } from "../../utils/reveal";
 
-// Full-screen waiting animation with a status message.
+// the three livery stripes sweep across while the bar fills
+const STRIPES = ["stripe-yellow", "stripe-white", "stripe-red"];
+
+// Full-screen waiting screen with a status message. The bar takes as long as
+// Payment's loader step (see .loader-bar in _payment.scss).
 const PaymentLoader = ({ message }) => (
   <m.div className="loader" {...fadeIn()}>
+    <div className="loader-stripes" aria-hidden="true">
+      {STRIPES.map((stripe) => (
+        <span className={`loader-stripe ${stripe}`} key={stripe} />
+      ))}
+    </div>
     <div className="loader-content">
-      <img src={loaderAnimation} alt={paymentCopy.loaderAlt} />
-      <m.h2 {...fadeIn({ from: "bottom" })}>{message}</m.h2>
+      <m.h2 className="fancy" {...fadeIn({ from: "bottom" })}>
+        {message}
+      </m.h2>
+      <div className="loader-bar" aria-hidden="true">
+        <span />
+      </div>
     </div>
   </m.div>
 );

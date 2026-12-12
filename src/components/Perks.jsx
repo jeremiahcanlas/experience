@@ -20,8 +20,8 @@ const Perks = ({ ref }) => (
               delay: (index + 1) * REVEAL.perkStagger,
             })}
           >
-            <div className="border" style={{ borderColor: perk.color }}></div>
-            <h3 style={{ color: perk.color }}>{perk.title}</h3>
+            <div className="border"></div>
+            <h3>{perk.title}</h3>
             <p>{perk.content}</p>
           </m.div>
         ))}

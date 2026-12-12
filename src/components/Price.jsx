@@ -25,7 +25,8 @@ const Price = ({ onSection, onSelectPlan }) => {
     <div className="price">
       <div className="main">
         <m.h1 className="fancy" {...fadeIn(REVEAL.title)}>
-          {priceCopy.title}
+          {priceCopy.titleStart}{" "}
+          <span className="accent">{priceCopy.titleHighlight}</span>
         </m.h1>
         <m.p {...fadeIn(REVEAL.tagline)}>{priceCopy.tagline}</m.p>
       </div>
@@ -33,9 +34,9 @@ const Price = ({ onSection, onSelectPlan }) => {
       <div className="plans">
         {plans.map((plan, index) => (
           <m.div
-            className="plan"
+            className={plan.recommended ? "plan plan-recommended" : "plan"}
             key={plan.id}
-            style={plan.recommended ? { borderColor: plan.color } : undefined}
+            style={{ borderTopColor: plan.color }}
             {...fadeIn({
               from: "bottom",
               ...REVEAL.plan,
@@ -45,17 +46,12 @@ const Price = ({ onSection, onSelectPlan }) => {
             {plan.recommended && (
               <p className="plan-badge">{priceCopy.recommended}</p>
             )}
-            <h2
-              style={{ WebkitTextStroke: `0.04em ${plan.color}` }}
-              className="plan-name fancy"
-            >
-              {plan.tier}
-            </h2>
-            <div style={{ borderColor: plan.color }} className="border"></div>
-            <p className="plan-duration" style={{ color: plan.color }}>
-              {plan.duration}
+            <p className="plan-number" style={{ color: plan.color }}>
+              {String(index + 1).padStart(2, "0")}
             </p>
-            <p className="plan-price" style={{ color: plan.color }}>
+            <h2 className="plan-name fancy">{plan.tier}</h2>
+            <p className="plan-duration">{plan.duration}</p>
+            <p className="plan-price">
               $<span>{plan.price}</span> {priceCopy.free}
             </p>
 
@@ -65,7 +61,7 @@ const Price = ({ onSection, onSelectPlan }) => {
               label={priceCopy.select}
               to={ROUTE.checkout}
               onClick={() => onSelectPlan(plan.id)}
-              style={{ color: plan.color, borderColor: plan.color }}
+              className="button-dark"
               {...REVEAL.button}
             />
           </m.div>

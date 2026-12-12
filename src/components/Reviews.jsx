@@ -1,7 +1,6 @@
 import * as m from "motion/react-m";
 import { faStar } from "@fortawesome/free-solid-svg-icons";
 import Icon from "./Icon";
-import ratingImage from "../assets/images/rating.webp";
 import { reviews } from "../content/reviews";
 import { reviewsCopy } from "../content/copy";
 import { bounceIn, fadeIn } from "../utils/reveal";
@@ -35,10 +34,10 @@ const Stars = ({ rate }) =>
 
 const Reviews = ({ ref, isMobile }) => (
   <section className="reviews-section" ref={ref}>
-    <img src={ratingImage} alt={reviewsCopy.imageAlt} />
     <div className="review-container">
       <m.h2 className="fancy" {...fadeIn(REVEAL.title)}>
-        {reviewsCopy.title}
+        {reviewsCopy.titleStart}{" "}
+        <span className="accent">{reviewsCopy.titleHighlight}</span>
       </m.h2>
       <div className="reviews">
         {reviews.map((review, index) => (

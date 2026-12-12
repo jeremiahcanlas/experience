@@ -6,145 +6,94 @@
   display: flex;
   flex-direction: column;
   max-width: 100%;
-  min-height: 100%;
 
   // call to action (or the perks, on the price page); hidden on checkout
   .footer-cta {
+    background: $white;
+    color: $navy;
     display: flex;
     flex-direction: column;
-    background-color: $black;
-    align-content: center;
-    justify-content: center;
-    min-height: 50svh;
+    gap: 2rem;
+    padding: 5rem 1.5rem;
+    box-sizing: border-box;
 
     @include md {
       flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6rem max(2rem, calc((100% - 1280px) / 2 + 2rem));
+    }
+
+    // the price page puts the perks band here instead, edge to edge
+    &:has(.perks-container) {
+      padding: 0;
+      display: block;
     }
 
     .content {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      text-align: center;
-      margin-top: 5rem;
-
-      @include md {
-        margin: 0 auto;
-        min-width: 50vw;
-        text-align: left;
-        padding-left: 3rem;
-      }
-
       h2 {
-        font-size: 1.5rem;
-        letter-spacing: 7px;
-        margin: 1rem 0;
-        font-family: $bold;
-
-        @include md {
-          font-size: 2.5rem;
-        }
-
-        @include ls {
-          font-size: 1.8rem;
-        }
-
-        span {
-          -webkit-text-stroke: 0.03em $yellow;
-        }
+        margin: 0;
+        font-size: clamp(3.5rem, 9vw, 7rem);
+        line-height: 0.9;
       }
 
       p {
-        color: $white;
-        letter-spacing: 4.5px;
-        font-size: 1rem;
-        margin: 0;
+        margin: 1rem 0 0;
         font-family: $font;
-
-        @include md {
-          font-size: 1.8rem;
-        }
-
-        @include ls {
-          font-size: 1.2em;
-        }
-      }
-    }
-
-    .footer-btn {
-      display: flex;
-      justify-content: center;
-      align-content: center;
-      margin: auto;
-      font-family: $font;
-
-      @include md {
-        min-width: 40vw;
-      }
-
-      .button {
-        @include sm {
-          width: 100%;
-        }
+        font-size: 1.125rem;
+        color: $ink-soft;
       }
     }
   }
 
   // support email, logo and credit
   .footer-bottom {
-    background-color: $blue;
+    background: $navy;
+    border-top: 6px solid $yellow;
+    color: $white;
     display: flex;
-    text-align: center;
     flex-direction: column;
-    height: 60%;
+    gap: 1.5rem;
+    padding: 2.5rem 1.5rem;
+    box-sizing: border-box;
 
-    .footer-contact,
-    .footer-credit {
-      color: $white;
+    @include md {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.5rem max(2rem, calc((100% - 1280px) / 2 + 2rem));
     }
 
     .footer-contact {
-      margin: 2rem 1rem;
       display: flex;
-      flex-direction: row;
-
-      @include md {
-        margin: 2rem 4rem;
-      }
+      align-items: center;
+      gap: 0.75rem;
+      color: $mist;
 
       p {
-        margin-left: 1rem;
-        letter-spacing: 3px;
-        font-size: 0.8rem;
+        margin: 0;
         font-family: $font;
-
-        @include md {
-          font-size: 1rem;
-        }
-      }
-
-      .icon {
-        margin: auto 0;
+        font-size: 0.9rem;
+        letter-spacing: 0.08em;
       }
     }
 
     .footer-credit {
-      margin-bottom: 5rem;
+      @include md {
+        text-align: right;
+      }
 
       .footer-logo {
+        margin: 0;
         font-size: 2rem;
-        margin: 0.67em 0;
-        letter-spacing: 4.8px;
-        // Anton has a single weight; anything bolder would be faked
-        font-weight: normal;
-        font-family: $logo;
+        color: $white;
       }
 
       .footer-copyright {
-        margin: 0 auto;
-        letter-spacing: 2px;
+        margin: 0.25rem 0 0;
         font-family: $font;
-        max-width: 70vw;
+        font-size: 0.875rem;
+        color: $mist-dim;
       }
     }
   }

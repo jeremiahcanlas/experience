@@ -1,76 +1,122 @@
 import { useState } from "react";
 import * as m from "motion/react-m";
-import { heroImages } from "../utils/heroImages";
+import { heroCarCutout, photoByName } from "../utils/heroImages";
 import Button from "./button/Button";
 import Lines from "./Lines";
 import { heroCopy } from "../content/copy";
 import { fadeIn } from "../utils/reveal";
+import { ROUTE } from "../utils/routes";
 import { SCROLL_TARGET, scrollToSection } from "../utils/sections";
 
-const pickRandomImage = () =>
-  heroImages[Math.floor(Math.random() * heroImages.length)];
+// The cut-out car lines up with this photo, so the hero always uses it.
+const heroPhoto = photoByName("car3");
 
-// The 3:2 photo covers a full-screen box, so on tall screens it is drawn wider
-// than the viewport: 100vh x 1.5.
+// The 3:2 photo covers the hero, so on tall screens it is drawn wider than
+// the viewport: 100vh x 1.5.
 const HERO_IMAGE_SIZES = "max(100vw, 150vh)";
 const IMAGE_FADE_SECONDS = 1;
 
-// Entrance order (ms): title, tagline, button.
+// The stripes sweep in one after another, then the car fades in on top.
+const STRIPE_EASE = [0.2, 0.8, 0.2, 1];
+const STRIPE_DELAYS = [0.1, 0.22, 0.34];
+const CAR_DELAY_SECONDS = 0.5;
+
+// Entrance order (ms): tag, title, tagline, buttons.
 const REVEAL = {
-  title: { delay: 200, duration: 1000 },
-  tagline: { delay: 400, duration: 2500 },
-  button: { delay: 1000, duration: 1500 },
+  tag: { delay: 100, duration: 600 },
+  title: { delay: 200, duration: 900 },
+  tagline: { delay: 400, duration: 1200 },
+  button: { delay: 700, duration: 1000 },
 };
 
 const Hero = ({ ref }) => {
-  // picked once per visit
-  const [heroImage] = useState(pickRandomImage);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
 
   return (
     <section className="hero-container" ref={ref}>
-      <div
-        className="image-placeholder"
-        style={{ backgroundImage: `url(${heroImage.placeholder})` }}
-        aria-hidden="true"
-      />
-      <picture>
-        <source
-          type="image/avif"
-          srcSet={heroImage.avifSrcSet}
-          sizes={HERO_IMAGE_SIZES}
+      <div className="hero-art">
+        <div
+          className="image-placeholder"
+          style={{ backgroundImage: `url(${heroPhoto.placeholder})` }}
+          aria-hidden="true"
         />
+        <picture>
+          <source
+            type="image/avif"
+            srcSet={heroPhoto.avifSrcSet}
+            sizes={HERO_IMAGE_SIZES}
+          />
+          <m.img
+            src={heroPhoto.fallbackSrc}
+            srcSet={heroPhoto.webpSrcSet}
+            sizes={HERO_IMAGE_SIZES}
+            alt={heroCopy.photoAlt}
+            className="hero-layer"
+            fetchPriority="high"
+            onLoad={() => setIsImageLoaded(true)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: isImageLoaded ? 1 : 0 }}
+            transition={{ duration: IMAGE_FADE_SECONDS }}
+          />
+        </picture>
+        {/* desktop: darkens the left side behind the text;
+            phones: the slanted livery edge along the top of the photo */}
+        <div className="hero-shade" aria-hidden="true" />
+        <div className="hero-stripes livery-stripes" aria-hidden="true">
+          {STRIPE_DELAYS.map((delay) => (
+            <m.div
+              key={delay}
+              className="stripe"
+              initial={{ x: "-110%", skewX: -24 }}
+              animate={{ x: 0, skewX: -24 }}
+              transition={{ duration: 0.9, ease: STRIPE_EASE, delay }}
+            />
+          ))}
+        </div>
         <m.img
-          src={heroImage.fallbackSrc}
-          srcSet={heroImage.webpSrcSet}
+          src={heroCarCutout.fallbackSrc}
+          srcSet={heroCarCutout.webpSrcSet}
           sizes={HERO_IMAGE_SIZES}
           alt=""
-          className="image"
-          fetchPriority="high"
-          onLoad={() => setIsImageLoaded(true)}
+          aria-hidden="true"
+          className="hero-layer hero-car"
           initial={{ opacity: 0 }}
           animate={{ opacity: isImageLoaded ? 1 : 0 }}
-          transition={{ duration: IMAGE_FADE_SECONDS }}
+          transition={{ duration: 0.8, delay: CAR_DELAY_SECONDS }}
         />
-      </picture>
+      </div>
 
-      <div className="main">
+      <div className="hero-content">
+        <m.p className="tag" {...fadeIn(REVEAL.tag)}>
+          {heroCopy.tag}
+        </m.p>
         <m.h1
           className="fancy"
           {...fadeIn({ from: "bottom", ...REVEAL.title })}
         >
-          {heroCopy.titleStart}
-          <span className="glow">{heroCopy.titleHighlight}</span>
-          {heroCopy.titleEnd}
+          <Lines lines={heroCopy.titleLines} />
+          <br />
+          <span className="accent">
+            <Lines lines={heroCopy.titleHighlightLines} />
+          </span>
         </m.h1>
-        <m.p {...fadeIn(REVEAL.tagline)}>
-          <Lines lines={heroCopy.taglineLines} />
+        <m.p className="hero-tagline" {...fadeIn(REVEAL.tagline)}>
+          {heroCopy.tagline}
         </m.p>
-        <Button
-          label={heroCopy.cta}
-          onClick={() => scrollToSection(SCROLL_TARGET.sound)}
-          {...REVEAL.button}
-        />
+        <div className="hero-buttons">
+          <Button
+            label={heroCopy.cta}
+            to={ROUTE.price}
+            className="hero-cta"
+            {...REVEAL.button}
+          />
+          <Button
+            label={heroCopy.secondaryCta}
+            onClick={() => scrollToSection(SCROLL_TARGET.sound)}
+            className="button-outline hero-secondary"
+            {...REVEAL.button}
+          />
+        </div>
       </div>
     </section>
   );

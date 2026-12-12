@@ -53,7 +53,8 @@ const FrontRow = ({ ref, isPlaying }) => {
 
       <div className="content">
         <m.h2 className="fancy" {...fadeIn({ from: "left", ...REVEAL.title })}>
-          {frontRowCopy.title}
+          {frontRowCopy.titleStart}{" "}
+          <span className="accent">{frontRowCopy.titleHighlight}</span>
         </m.h2>
         <m.p {...fadeIn(REVEAL.tagline)}>{frontRowCopy.tagline}</m.p>
         <Button label={frontRowCopy.cta} to={ROUTE.price} {...REVEAL.button} />

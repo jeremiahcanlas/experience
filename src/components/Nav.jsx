@@ -57,12 +57,14 @@ const Nav = ({ section }) => {
   const closeMenu = () => setIsMenuOpen(false);
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const isCheckout = section === SECTION.checkout;
-  // the checkout page is white, so the brand and hamburger turn dark there,
-  // except over the open menu's dark cover
-  const isDark = isCheckout && !isMenuOpen;
+  // Over the hero the bar is see-through (and navy on the phone hero's yellow
+  // panel, see _nav.scss); everywhere else, and over the open menu, it is a
+  // solid navy bar.
+  const isOverHero = section === SECTION.hero && !isMenuOpen;
+  const navClass = isOverHero ? "nav nav-over-hero" : "nav nav-solid";
 
   return (
-    <header className={isDark ? "nav nav-dark" : "nav"}>
+    <header className={navClass}>
       <div className="nav-brand">
         <Link to={ROUTE.home} onClick={closeMenu}>
           <m.span

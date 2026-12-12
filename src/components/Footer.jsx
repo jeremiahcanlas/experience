@@ -38,7 +38,8 @@ const Footer = () => {
                   className="fancy"
                   {...fadeIn({ from: "bottom", ...REVEAL.ctaHeading })}
                 >
-                  {footerCopy.ctaStart} <span>{BRAND}</span> {footerCopy.ctaEnd}
+                  {footerCopy.ctaStart}{" "}
+                  <span className="accent-red">{footerCopy.ctaHighlight}</span>
                 </m.h2>
                 <m.p {...fadeIn({ from: "bottom", ...REVEAL.ctaTagline })}>
                   {footerCopy.ctaTagline}
@@ -48,6 +49,7 @@ const Footer = () => {
                 <Button
                   label={footerCopy.cta}
                   to={ROUTE.price}
+                  className="button-dark"
                   {...REVEAL.ctaButton}
                 />
               </div>

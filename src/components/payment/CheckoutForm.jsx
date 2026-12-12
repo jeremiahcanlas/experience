@@ -1,7 +1,5 @@
 import { useState } from "react";
-import { faCircle } from "@fortawesome/free-solid-svg-icons";
 import Button from "../button/Button";
-import Icon from "../Icon";
 import Field from "./Field";
 import { plans } from "../../content/plans";
 import { paymentCopy } from "../../content/copy";
@@ -48,6 +46,7 @@ const CheckoutForm = ({ planId, onSelectPlan, onSubmit }) => {
 
   return (
     <div className="payment-form">
+      <p className="tag">{paymentCopy.demoTag}</p>
       <h1 className="fancy">{paymentCopy.title}</h1>
       <form noValidate onSubmit={handleSubmit}>
         <div className="tiers">
@@ -56,7 +55,8 @@ const CheckoutForm = ({ planId, onSelectPlan, onSubmit }) => {
             {plans.map((plan) => (
               <label
                 htmlFor={plan.id}
-                style={{ color: plan.color }}
+                className="plan-option"
+                style={{ borderTopColor: plan.color }}
                 key={plan.id}
               >
                 <input
@@ -67,9 +67,8 @@ const CheckoutForm = ({ planId, onSelectPlan, onSubmit }) => {
                   onChange={(event) => onSelectPlan(event.target.value)}
                   checked={planId === plan.id}
                 />
-                {/* replaces the radio once it's checked (see _payment.scss) */}
-                <Icon icon={faCircle} />
-                {plan.tier}
+                <span className="plan-option-name">{plan.tier}</span>
+                <span className="plan-option-summary">{plan.summary}</span>
               </label>
             ))}
           </div>

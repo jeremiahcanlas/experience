@@ -2,104 +2,69 @@
 @use "typography" as *;
 @use "viewport" as *;
 
+// Deep navy section with the fan quotes on cards.
 .reviews-section {
-  height: $full-screen-height;
   width: 100%;
-  background-color: $yellow;
-  display: flex;
-  flex-direction: row;
+  background: $navy-deep;
+  color: $white;
 
-  img {
-    height: 10rem;
-    width: 10rem;
-    margin: auto 5rem;
-    display: none;
+  .review-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 5rem 1.5rem;
+    box-sizing: border-box;
 
-    @include md {
-      display: block;
+    @include lg {
+      padding: 6rem 2rem;
+    }
+
+    h2 {
+      margin: 0 0 2.5rem;
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      line-height: 1;
+      cursor: default;
     }
   }
 
-  .review-container {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+  .reviews {
+    display: grid;
+    gap: 1.25rem;
 
-    h2 {
-      font-family: $bold;
-      letter-spacing: 7px;
-      margin: 0.67em 0 0.67em 1.2rem;
-      font-size: 1.5rem;
-      cursor: default;
+    @include lg {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+  }
 
-      -webkit-text-stroke: 0.05em $black;
+  .review {
+    background: rgba($white, 0.06);
+    border-left: 6px solid $yellow;
+    padding: 1.75rem 1.5rem;
 
-      @include md {
-        font-size: 2em;
-      }
+    .stars {
+      color: $yellow;
 
-      @include lg {
-        font-size: 2.5rem;
+      .icon {
+        margin-right: 0.25rem;
+        font-size: 1rem;
       }
     }
 
-    .reviews {
-      display: flex;
-      flex-direction: column;
+    h3 {
+      margin: 1rem 0 0.5rem;
+      font-family: $logo;
+      font-weight: normal;
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      color: $white;
+    }
 
-      @include lg {
-        flex-direction: row;
-      }
-
-      .review {
-        padding: 0 1.2rem;
-        margin: 1rem 0;
-
-        @include md {
-          margin: 0.5em 0;
-        }
-
-        h3 {
-          text-transform: uppercase;
-          color: $red;
-          font-size: 0.8rem;
-          font-family: $font;
-          letter-spacing: 3.5px;
-
-          @include ls {
-            font-size: 0.5em;
-          }
-
-          @include lg {
-            font-size: 1.3rem;
-          }
-        }
-
-        .stars {
-          .icon {
-            margin: 0 0.2rem;
-            font-size: 0.8rem;
-
-            @include md {
-              font-size: 1rem;
-            }
-          }
-        }
-
-        p {
-          font-size: 0.8rem;
-          letter-spacing: 3px;
-          font-family: $font;
-
-          @include ls {
-            font-size: 0.7em;
-          }
-
-          @include lg {
-            font-size: 1.2rem;
-          }
-        }
-      }
+    p {
+      margin: 0;
+      font-family: $font;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: $mist;
     }
   }
 }
