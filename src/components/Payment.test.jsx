@@ -64,6 +64,22 @@ describe("Payment", () => {
     expect(screen.getByText("ada@example.com")).toBeInTheDocument();
   });
 
+  it("starts each step at the top of the page", async () => {
+    const scrollTo = vi.spyOn(window, "scrollTo");
+    render(
+      <Payment planId="pro" onSelectPlan={vi.fn()} onSection={vi.fn()} />,
+      { wrapper: MemoryRouter },
+    );
+    scrollTo.mockClear();
+
+    await waitForLoader();
+    expect(
+      screen.getByRole("button", { name: paymentCopy.checkout }),
+    ).toBeInTheDocument();
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
+    scrollTo.mockRestore();
+  });
+
   it("tells the app it's on the checkout section", () => {
     const onSection = vi.fn();
     render(

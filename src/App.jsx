@@ -13,18 +13,13 @@ const Price = lazy(() => import("./components/Price"));
 const Payment = lazy(() => import("./components/Payment"));
 const NotFound = lazy(() => import("./components/NotFound"));
 
-import useMediaQuery from "./hooks/useMediaQuery";
-import tokens from "./styles/tokens.module.scss";
 import { ROUTE } from "./utils/routes";
 import { SECTION } from "./utils/sections";
 
-// below the lg breakpoint the reviews stack in a single column
-const MOBILE_QUERY = `(width < ${tokens.screenLgMin})`;
 // the plan pre-selected at checkout when none was chosen on the price page
 const DEFAULT_PLAN_ID = "advanced";
 
 function App() {
-  const isMobile = useMediaQuery(MOBILE_QUERY);
   // the section currently in view, reported by each page
   const [section, setSection] = useState(SECTION.none);
   const [planId, setPlanId] = useState(DEFAULT_PLAN_ID);
@@ -44,13 +39,7 @@ function App() {
                 <Routes>
                   <Route
                     path={ROUTE.home}
-                    element={
-                      <Main
-                        section={section}
-                        onSection={setSection}
-                        isMobile={isMobile}
-                      />
-                    }
+                    element={<Main section={section} onSection={setSection} />}
                   />
                   <Route
                     path={ROUTE.price}

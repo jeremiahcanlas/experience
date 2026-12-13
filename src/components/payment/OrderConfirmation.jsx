@@ -2,7 +2,7 @@ import * as m from "motion/react-m";
 import Button from "../button/Button";
 import { paymentCopy } from "../../content/copy";
 import { PORTFOLIO_URL } from "../../content/links";
-import { fadeIn } from "../../utils/reveal";
+import { reveal } from "../../utils/reveal";
 import { ROUTE } from "../../utils/routes";
 
 // "JOHN smith" -> "john"; the stylesheet capitalizes it to "John".
@@ -12,7 +12,7 @@ const firstNameOf = (fullName) => fullName.trim().split(" ")[0].toLowerCase();
 // order comes from Payment.
 const OrderConfirmation = ({ order, planName, planSummary }) => (
   <div className="confirmation-page">
-    <m.div className="confirmation" {...fadeIn({ from: "bottom" })}>
+    <m.div className="confirmation" {...reveal()}>
       <p className="tag">{paymentCopy.confirmedTag}</p>
       <h1 className="fancy">
         {paymentCopy.thanks} <span>{firstNameOf(order.name)}</span> !

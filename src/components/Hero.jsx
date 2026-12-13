@@ -4,7 +4,7 @@ import { heroCarCutout, photoByName } from "../utils/heroImages";
 import Button from "./button/Button";
 import Lines from "./Lines";
 import { heroCopy } from "../content/copy";
-import { fadeIn } from "../utils/reveal";
+import { reveal } from "../utils/reveal";
 import { ROUTE } from "../utils/routes";
 import { SCROLL_TARGET, scrollToSection } from "../utils/sections";
 
@@ -21,13 +21,8 @@ const STRIPE_EASE = [0.2, 0.8, 0.2, 1];
 const STRIPE_DELAYS = [0.1, 0.22, 0.34];
 const CAR_DELAY_SECONDS = 0.5;
 
-// Entrance order (ms): tag, title, tagline, buttons.
-const REVEAL = {
-  tag: { delay: 100, duration: 600 },
-  title: { delay: 200, duration: 900 },
-  tagline: { delay: 400, duration: 1200 },
-  button: { delay: 700, duration: 1000 },
-};
+// Entrance delays (ms): tag, title, tagline, buttons.
+const REVEAL = { tag: 0, title: 80, tagline: 160, buttons: 240 };
 
 const Hero = ({ ref }) => {
   const [isImageLoaded, setIsImageLoaded] = useState(false);
@@ -87,20 +82,16 @@ const Hero = ({ ref }) => {
       </div>
 
       <div className="hero-content">
-        <m.p className="tag" {...fadeIn(REVEAL.tag)}>
+        <m.p className="tag" {...reveal({ delay: REVEAL.tag })}>
           {heroCopy.tag}
         </m.p>
-        <m.h1
-          className="fancy"
-          {...fadeIn({ from: "bottom", ...REVEAL.title })}
-        >
+        <m.h1 className="fancy" {...reveal({ delay: REVEAL.title })}>
           <Lines lines={heroCopy.titleLines} />
-          <br />
           <span className="accent">
             <Lines lines={heroCopy.titleHighlightLines} />
           </span>
         </m.h1>
-        <m.p className="hero-tagline" {...fadeIn(REVEAL.tagline)}>
+        <m.p className="hero-tagline" {...reveal({ delay: REVEAL.tagline })}>
           {heroCopy.tagline}
         </m.p>
         <div className="hero-buttons">
@@ -108,13 +99,13 @@ const Hero = ({ ref }) => {
             label={heroCopy.cta}
             to={ROUTE.price}
             className="hero-cta"
-            {...REVEAL.button}
+            revealDelay={REVEAL.buttons}
           />
           <Button
             label={heroCopy.secondaryCta}
             onClick={() => scrollToSection(SCROLL_TARGET.sound)}
             className="button-outline hero-secondary"
-            {...REVEAL.button}
+            revealDelay={REVEAL.buttons}
           />
         </div>
       </div>

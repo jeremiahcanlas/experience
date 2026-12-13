@@ -8,36 +8,45 @@ import { BRAND, navCopy } from "../content/copy";
 import { ROUTE } from "../utils/routes";
 import { SCROLL_TARGET, SECTION, scrollToSection } from "../utils/sections";
 
-// The cover grows as a circle out of the hamburger button (top right).
-const COVER_ORIGIN = "calc(100% - 3rem) 2.5rem";
-const COVER_EASE = [0.65, 0, 0.35, 1];
+// The cover is a navy circle that grows out of the hamburger button. It is
+// scaled rather than revealed with clip-path: a transform only moves an
+// already-painted layer, while clip-path repaints the whole screen each frame
+// on most phones. Opening eases out so it moves on the very first frame.
+const EASE_OUT = [0.22, 1, 0.36, 1];
+const EASE_IN = [0.64, 0, 0.78, 0];
 
-const cover = {
-  closed: {
-    clipPath: `circle(0px at ${COVER_ORIGIN})`,
-    // links leave first, then the cover closes
-    transition: { duration: 0.45, ease: COVER_EASE, when: "afterChildren" },
-  },
-  open: {
-    clipPath: `circle(150% at ${COVER_ORIGIN})`,
-    // the cover finishes opening before the links come in
-    transition: { duration: 0.6, ease: COVER_EASE, when: "beforeChildren" },
-  },
+const circle = {
+  closed: { scale: 0, transition: { duration: 0.3, ease: EASE_IN } },
+  open: { scale: 1, transition: { duration: 0.45, ease: EASE_OUT } },
 };
 
+// the livery stripes fade in once the circle has covered their corner
+const stripes = {
+  closed: { opacity: 0, transition: { duration: 0.15 } },
+  open: { opacity: 1, transition: { delay: 0.15, duration: 0.3 } },
+};
+
+// the links follow the circle in, and everything closes together
 const list = {
-  closed: { transition: { staggerChildren: 0.05, staggerDirection: -1 } },
-  open: { transition: { staggerChildren: 0.12 } },
+  closed: {},
+  open: { transition: { delayChildren: 0.12, staggerChildren: 0.06 } },
 };
 
 const navItem = {
-  closed: { opacity: 0, y: 40, transition: { duration: 0.2 } },
-  open: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } },
+  closed: { opacity: 0, y: 24, transition: { duration: 0.15 } },
+  open: { opacity: 1, y: 0, transition: { duration: 0.3, ease: EASE_OUT } },
 };
 
 const Nav = ({ section }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [prevSection, setPrevSection] = useState(section);
+  // true from opening until the cover has finished closing, so the brand and
+  // burger stay white while the navy cover is still behind them
+  const [isCoverShown, setIsCoverShown] = useState(false);
+
+  if (isMenuOpen && !isCoverShown) {
+    setIsCoverShown(true);
+  }
 
   // close the menu whenever the section in view changes
   if (section !== prevSection) {
@@ -58,54 +67,51 @@ const Nav = ({ section }) => {
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const isCheckout = section === SECTION.checkout;
   // Over the hero the bar is see-through (and navy on the phone hero's yellow
-  // panel, see _nav.scss); everywhere else, and over the open menu, it is a
-  // solid navy bar.
-  const isOverHero = section === SECTION.hero && !isMenuOpen;
-  const navClass = isOverHero ? "nav nav-over-hero" : "nav nav-solid";
+  // panel, see _nav.scss); everywhere else it is a solid navy bar. Opening the
+  // menu leaves the bar's background alone, because the cover circle already
+  // puts navy behind it; changing it would flash a navy strip across the top.
+  const barClass =
+    section === SECTION.hero ? "nav nav-over-hero" : "nav nav-solid";
+  const navClass = isCoverShown ? `${barClass} nav-menu-open` : barClass;
 
   return (
     <header className={navClass}>
       <div className="nav-brand">
         <Link to={ROUTE.home} onClick={closeMenu}>
-          <m.span
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{
-              duration: 1,
-              type: "tween",
-            }}
-          >
-            {BRAND}
-          </m.span>
+          <span>{BRAND}</span>
         </Link>
       </div>
 
-      <m.button
+      <button
         type="button"
         className="hamburger reset-button"
         aria-label={isMenuOpen ? navCopy.closeMenu : navCopy.openMenu}
         aria-expanded={isMenuOpen}
         onClick={toggleMenu}
-        transition={{
-          duration: 0.2,
-          type: "tween",
-        }}
-        whileHover={{ scale: 1.1 }}
       >
         <Icon icon={isMenuOpen ? faXmark : faBars} />
-      </m.button>
+      </button>
 
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={() => setIsCoverShown(false)}>
         {isMenuOpen && (
           <m.nav
             className="nav-cover"
             aria-label={navCopy.menuLabel}
-            variants={cover}
             initial="closed"
             animate="open"
             exit="closed"
             onClick={closeMenu}
           >
+            <m.div
+              className="nav-cover-circle"
+              variants={circle}
+              aria-hidden="true"
+            />
+            <m.div
+              className="nav-cover-stripes"
+              variants={stripes}
+              aria-hidden="true"
+            />
             <m.ul className="dropdown" variants={list}>
               <m.li className="nav-item" variants={navItem}>
                 <Link to={ROUTE.home} onClick={closeMenu}>

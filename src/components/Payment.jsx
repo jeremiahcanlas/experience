@@ -34,6 +34,13 @@ const Payment = ({ planId, onSelectPlan, onSection }) => {
     onSection(SECTION.checkout);
   }, [onSection]);
 
+  // The steps share one route, so ScrollToTop doesn't run between them. Start
+  // each step at the top; otherwise the loader and the thank-you page open
+  // wherever the form was scrolled to when it was submitted.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [step]);
+
   useEffect(() => {
     const nextStep = STEP_AFTER_LOADER[step];
     if (!nextStep) return;

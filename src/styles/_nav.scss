@@ -2,6 +2,12 @@
 @use "typography" as *;
 @use "viewport" as *;
 
+// The menu cover grows from the hamburger button's centre, out to a radius
+// that reaches the farthest corner of the screen.
+$cover-origin-right: 3rem;
+$cover-origin-top: $nav-height * 0.5;
+$cover-radius: hypot(100vw, #{$full-screen-height});
+
 .nav {
   display: flex;
   flex-direction: row;
@@ -10,7 +16,7 @@
   box-sizing: border-box;
   width: 100%;
   padding: 0 1.5rem;
-  height: 5rem;
+  height: $nav-height;
   z-index: 2;
   position: fixed;
   transition:
@@ -27,8 +33,9 @@
     box-shadow: inset 0 -4px 0 $yellow;
   }
 
-  // phones: the hero's top is a yellow panel, so the brand and menu go navy
-  &.nav-over-hero {
+  // phones: the hero's top is a yellow panel, so the brand and menu go navy,
+  // except while the menu's navy cover is behind them
+  &.nav-over-hero:not(.nav-menu-open) {
     @media (width < #{$screen-lg-min}) {
       .nav-brand span,
       .hamburger {
@@ -65,7 +72,6 @@
   }
 
   .nav-cover {
-    background: $navy;
     position: absolute;
     display: flex;
     justify-content: center;
@@ -75,19 +81,36 @@
     z-index: -10;
     width: 100%;
     height: $full-screen-height;
+    overflow: clip; // the circle is far bigger than the screen
+
+    .nav-cover-circle {
+      position: absolute;
+      top: calc(#{$cover-origin-top} - #{$cover-radius});
+      right: calc(#{$cover-origin-right} - #{$cover-radius});
+      width: calc(2 * #{$cover-radius});
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: $navy;
+    }
+
     // the three livery stripes down the right-hand side of the open menu
-    background-image: linear-gradient(
-      100deg,
-      transparent 0 70%,
-      $yellow 70% 82%,
-      transparent 82% 84%,
-      $white 84% 88%,
-      transparent 88% 90%,
-      $red 90% 94%,
-      transparent 94%
-    );
+    .nav-cover-stripes {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(
+        100deg,
+        transparent 0 70%,
+        $yellow 70% 82%,
+        transparent 82% 84%,
+        $white 84% 88%,
+        transparent 88% 90%,
+        $red 90% 94%,
+        transparent 94%
+      );
+    }
 
     .dropdown {
+      position: relative; // above the circle and stripes
       list-style-type: none;
       text-align: center;
       margin: auto;

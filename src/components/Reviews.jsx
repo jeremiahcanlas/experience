@@ -3,18 +3,11 @@ import { faStar } from "@fortawesome/free-solid-svg-icons";
 import Icon from "./Icon";
 import { reviews } from "../content/reviews";
 import { reviewsCopy } from "../content/copy";
-import { bounceIn, fadeIn } from "../utils/reveal";
+import { reveal, STAGGER_MS } from "../utils/reveal";
 
-// Entrance order (ms): title, the review cards one after another, then the
-// stars bounce in once the cards have appeared.
-const REVEAL = {
-  title: { delay: 500, duration: 800 },
-  review: { duration: 1000 },
-  reviewStagger: 90,
-  star: { duration: 300 },
-  starStart: 1300,
-  starStagger: 100,
-};
+// Entrance delays (ms): title, then the cards one after another; each card's
+// stars fade in left to right as the card settles.
+const REVEAL = { title: 0, firstReview: 80, starStart: 200, starStagger: 50 };
 // one stable key per possible star; ratings are out of this many
 const STAR_SLOTS = ["star-1", "star-2", "star-3", "star-4", "star-5"];
 
@@ -25,17 +18,17 @@ const Stars = ({ rate }) =>
     <MotionIcon
       key={slot}
       icon={faStar}
-      {...bounceIn({
-        ...REVEAL.star,
+      {...reveal({
+        rise: false,
         delay: REVEAL.starStart + position * REVEAL.starStagger,
       })}
     />
   ));
 
-const Reviews = ({ ref, isMobile }) => (
+const Reviews = ({ ref }) => (
   <section className="reviews-section" ref={ref}>
     <div className="review-container">
-      <m.h2 className="fancy" {...fadeIn(REVEAL.title)}>
+      <m.h2 className="fancy" {...reveal({ delay: REVEAL.title })}>
         {reviewsCopy.titleStart}{" "}
         <span className="accent">{reviewsCopy.titleHighlight}</span>
       </m.h2>
@@ -44,12 +37,7 @@ const Reviews = ({ ref, isMobile }) => (
           <m.div
             className="review"
             key={review.title}
-            {...fadeIn({
-              // cards stack on mobile, so they slide in from the side there
-              from: isMobile ? "left" : "bottom",
-              ...REVEAL.review,
-              delay: (index + 1) * REVEAL.reviewStagger,
-            })}
+            {...reveal({ delay: REVEAL.firstReview + index * STAGGER_MS })}
           >
             <div
               className="stars"

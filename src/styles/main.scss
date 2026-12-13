@@ -17,6 +17,9 @@ html {
   overflow-x: hidden;
   // reserve the scrollbar's space so hiding it doesn't shift the layout
   scrollbar-gutter: stable;
+  // in-page jumps (scrollToSection, #anchors) stop below the fixed nav bar
+  // instead of tucking the section's top under it
+  scroll-padding-top: $nav-height;
 }
 
 // The page behind the open nav menu doesn't scroll. .nav-cover only exists

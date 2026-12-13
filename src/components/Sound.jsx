@@ -4,7 +4,7 @@ import Icon from "./Icon";
 import Lines from "./Lines";
 import { soundCopy } from "../content/copy";
 import { photoByName } from "../utils/heroImages";
-import { fadeIn } from "../utils/reveal";
+import { reveal } from "../utils/reveal";
 import { SCROLL_TARGET, scrollToSection } from "../utils/sections";
 
 // the Hyundai i20 in a dust cloud
@@ -12,21 +12,13 @@ const soundPhoto = photoByName("car1");
 // the photo takes half the row from lg up, the full width below
 const SOUND_IMAGE_SIZES = "(width >= 900px) 50vw, 100vw";
 
-// Entrance order (ms): photo, title, tagline, scroll arrow.
-const REVEAL = {
-  photo: { delay: 100, duration: 900 },
-  title: { delay: 300, duration: 900 },
-  tagline: { delay: 500, duration: 1200 },
-  scrollArrow: { delay: 600, duration: 1200 },
-};
+// Entrance delays (ms): photo, title, tagline, scroll arrow.
+const REVEAL = { photo: 0, title: 80, tagline: 160, scrollArrow: 240 };
 
 const Sound = ({ ref }) => (
   <section className="sound-container" id={SCROLL_TARGET.sound} ref={ref}>
     <div className="sound-row">
-      <m.picture
-        className="sound-photo"
-        {...fadeIn({ from: "left", ...REVEAL.photo })}
-      >
+      <m.picture className="sound-photo" {...reveal({ delay: REVEAL.photo })}>
         <source
           type="image/avif"
           srcSet={soundPhoto.avifSrcSet}
@@ -42,20 +34,17 @@ const Sound = ({ ref }) => (
       </m.picture>
 
       <div className="sound-intro">
-        <m.h2 className="fancy" {...fadeIn({ from: "left", ...REVEAL.title })}>
+        <m.h2 className="fancy" {...reveal({ delay: REVEAL.title })}>
           {soundCopy.titleStart}{" "}
           <span className="accent-red">{soundCopy.titleHighlight}</span>
         </m.h2>
-        <m.p {...fadeIn(REVEAL.tagline)}>
+        <m.p {...reveal({ delay: REVEAL.tagline })}>
           <Lines lines={soundCopy.taglineLines} />
         </m.p>
       </div>
     </div>
 
-    <m.div
-      className="scroll"
-      {...fadeIn({ from: "top", ...REVEAL.scrollArrow })}
-    >
+    <m.div className="scroll" {...reveal({ delay: REVEAL.scrollArrow })}>
       <button
         type="button"
         className="reset-button"
