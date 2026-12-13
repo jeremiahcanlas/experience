@@ -7,7 +7,7 @@ import Perks from "./Perks";
 import useSectionObserver from "../hooks/useSectionObserver";
 import { SECTION } from "../utils/sections";
 
-const Main = ({ section, onSection, isMobile }) => {
+const Main = ({ section, onSection }) => {
   // the sections below report themselves as they scroll into view
   useEffect(() => {
     onSection(SECTION.none);
@@ -25,7 +25,7 @@ const Main = ({ section, onSection, isMobile }) => {
       <Sound ref={soundRef} />
       <FrontRow ref={frontRowRef} isPlaying={section === SECTION.frontRow} />
       <Perks ref={perksRef} />
-      <Reviews ref={reviewsRef} isMobile={isMobile} />
+      <Reviews ref={reviewsRef} />
     </div>
   );
 };

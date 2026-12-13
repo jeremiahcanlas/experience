@@ -1,48 +1,26 @@
-// Scroll-triggered entrance animations, spread onto motion components.
+// Scroll-triggered entrance animation, spread onto motion components. The
+// whole site uses this one quiet style: a short rise and fade, eased out, so
+// content settles into place instead of flying in.
 
 const MS_PER_SECOND = 1000;
-const DEFAULT_DURATION_MS = 1000;
-// IntersectionObserver measures elements after their start offset is applied,
-// so a full-size offset would delay the trigger by up to the element's own
-// size (and html clips the sideways overflow). Half the size, triggered by any
-// visible pixel, reveals roughly when a fifth of the resting element is visible.
-const IN_VIEW_AMOUNT = "some";
-const OFFSET = "50%";
+const DURATION_MS = 450;
+const RISE_PX = 20;
+const EASE_OUT = [0.22, 1, 0.36, 1];
+// reveal once a fifth of the element is on screen, and only the first time
+const viewport = { once: true, amount: 0.2 };
 
-const START_OFFSET = {
-  left: { x: `-${OFFSET}` },
-  right: { x: OFFSET },
-  top: { y: `-${OFFSET}` },
-  bottom: { y: OFFSET },
-};
+// Gap between items that reveal one after another (cards, list items).
+export const STAGGER_MS = 70;
 
-const BOUNCE_SCALE = [0.3, 1.1, 0.9, 1.03, 0.97, 1];
-
-const viewport = { once: true, amount: IN_VIEW_AMOUNT };
-
-const timing = (duration, delay) => ({
-  duration: duration / MS_PER_SECOND,
-  delay: delay / MS_PER_SECOND,
-});
-
-// from: "left" | "right" | "top" | "bottom"; omit for a plain fade.
-export const fadeIn = ({
-  from,
-  delay = 0,
-  duration = DEFAULT_DURATION_MS,
-} = {}) => ({
-  initial: { opacity: 0, ...(from ? START_OFFSET[from] : {}) },
-  whileInView: { opacity: 1, x: 0, y: 0 },
+// delay: ms to wait once in view. rise: false for a plain fade, e.g. a
+// full-screen overlay that shouldn't move.
+export const reveal = ({ delay = 0, rise = true } = {}) => ({
+  initial: { opacity: 0, y: rise ? RISE_PX : 0 },
+  whileInView: { opacity: 1, y: 0 },
   viewport,
-  transition: { ...timing(duration, delay), ease: "easeOut" },
-});
-
-export const bounceIn = ({
-  delay = 0,
-  duration = DEFAULT_DURATION_MS,
-} = {}) => ({
-  initial: { opacity: 0, scale: BOUNCE_SCALE[0] },
-  whileInView: { opacity: 1, scale: BOUNCE_SCALE },
-  viewport,
-  transition: timing(duration, delay),
+  transition: {
+    duration: DURATION_MS / MS_PER_SECOND,
+    delay: delay / MS_PER_SECOND,
+    ease: EASE_OUT,
+  },
 });

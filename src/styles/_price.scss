@@ -2,143 +2,133 @@
 @use "typography" as *;
 @use "viewport" as *;
 
+// Navy page with three white plan cards. Each card's top border takes its
+// plan's colour (set in Price.jsx).
 .price {
-  background-color: $black;
+  background: $navy;
   color: $white;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+  min-height: $full-screen-height;
   width: 100%;
-  padding: 5rem 0;
+  box-sizing: border-box;
+  padding: 7.5rem 1.5rem 5rem;
 
   @include lg {
-    height: $full-screen-height;
-    padding: 1rem 0 5rem 0;
+    padding: 9rem 2rem 6rem;
   }
 
   .main {
-    padding: 0 1rem;
-    margin: 0 auto 2rem auto;
+    max-width: 1280px;
+    margin: 0 auto 3rem;
 
     h1 {
-      letter-spacing: 7.4px;
-      font-family: $bold;
-
-      @include sm {
-        margin-top: 6rem;
-      }
+      margin: 0;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      line-height: 0.95;
     }
 
     p {
-      letter-spacing: 4px;
-      font-size: 1rem;
+      margin: 1rem 0 0;
       font-family: $font;
-      margin: 0.5rem 0;
-
-      @include md {
-        font-size: 2rem;
-      }
+      font-size: 1.125rem;
+      line-height: 1.55;
+      color: $mist;
     }
   }
 
   .plans {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-width: 100vw;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    gap: 1.5rem;
 
     @include lg {
-      flex-direction: row;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: stretch;
+    }
+  }
+
+  .plan {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: $white;
+    color: $navy;
+    border-radius: 0.75rem;
+    border-top: 10px solid $yellow;
+    padding: 2rem 1.75rem;
+
+    p {
+      margin: 0;
+      font-family: $font;
     }
 
-    .plan {
-      // the recommended plan's border takes its color (set in Price.jsx)
-      border: 3px solid $white;
-      border-radius: 0.5rem;
-      min-width: 18em;
-      min-height: 25em;
-      padding: 1rem;
-      margin: 2.5rem auto;
+    &.plan-recommended {
+      box-shadow: 0 0 0 4px $yellow;
 
       @include lg {
-        margin: 0 1.5rem;
-        padding: 2vw;
+        transform: translateY(-0.75rem);
       }
+    }
 
-      p {
-        margin: 0;
-        font-family: $font;
+    .plan-badge {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: $red;
+      color: $white;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      padding: 0.35rem 0.6rem;
+      transform: skewX(-8deg);
+    }
+
+    .plan-number {
+      font-family: $logo;
+      font-size: 3.5rem;
+      line-height: 1;
+    }
+
+    .plan-name {
+      margin: 0.5rem 0 0;
+      font-size: 2.5rem;
+      text-transform: uppercase;
+      color: $navy;
+    }
+
+    .plan-duration {
+      margin-top: 0.25rem;
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: $ink-soft;
+    }
+
+    .plan-price {
+      margin: 1.25rem 0 0.5rem;
+      font-weight: 800;
+      font-size: 1.75rem;
+      color: $green;
+
+      // the crossed-out regular price
+      span {
+        text-decoration: line-through;
+        color: $ink-soft;
+        font-size: 2.25rem;
       }
+    }
 
-      .plan-name {
-        text-transform: uppercase;
-        margin-top: 1em;
-        margin-bottom: 0.5rem;
-        font-size: 3rem;
-        letter-spacing: 4px;
-        font-family: $bold;
+    .plan-summary {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: $ink-soft;
+    }
 
-        @include lg {
-          font-size: 2rem;
-        }
-      }
-
-      .border {
-        border-bottom: 3px solid $white;
-        width: 5rem;
-      }
-
-      .plan-duration {
-        text-transform: uppercase;
-        margin: 0.5rem 0 0.83em;
-        letter-spacing: 4.2px;
-        font-size: 1.3rem;
-        font-weight: bold;
-      }
-
-      .plan-price {
-        font-size: 1.5rem;
-        font-weight: bold;
-        margin: 1rem 0;
-
-        @include md {
-          font-size: 2rem;
-        }
-
-        // the crossed-out regular price
-        span {
-          text-decoration: line-through;
-          font-size: 2rem;
-
-          @include md {
-            font-size: 4rem;
-          }
-        }
-      }
-
-      .plan-summary {
-        letter-spacing: 4.7px;
-        font-size: 1rem;
-        margin: 0.5rem 0;
-
-        @include md {
-          font-size: 1.3rem;
-        }
-      }
-
-      .button {
-        margin: 2rem auto 0;
-      }
-
-      .button-label {
-        font-family: $font;
-        letter-spacing: 4.7px;
-        font-size: 1rem;
-
-        @include md {
-          font-size: 1.3rem;
-        }
-      }
+    .button {
+      margin-top: auto;
+      align-self: flex-start;
+      margin-top: 2rem;
     }
   }
 }

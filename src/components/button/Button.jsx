@@ -1,11 +1,11 @@
 import * as m from "motion/react-m";
-import { Link } from "react-router";
-import { fadeIn } from "../../utils/reveal";
-
-const MotionLink = m.create(Link);
+import MotionRouterLink from "./MotionRouterLink";
+import { reveal } from "../../utils/reveal";
 
 // Renders the interactive element itself (router link, external link or
 // <button>) so it is never nested inside another link or button.
+// revealDelay (ms) makes it rise in on scroll; leave it out when the button
+// sits inside something that already reveals, so it doesn't animate twice.
 const Button = ({
   label,
   to,
@@ -14,21 +14,20 @@ const Button = ({
   type = "button",
   className,
   style,
-  duration,
-  delay,
+  revealDelay,
 }) => {
   const shared = {
     className: className ? `button ${className}` : "button",
     style,
-    ...fadeIn({ duration, delay }),
+    ...(revealDelay === undefined ? {} : reveal({ delay: revealDelay })),
   };
   const content = <span className="button-label">{label}</span>;
 
   if (to) {
     return (
-      <MotionLink to={to} onClick={onClick} {...shared}>
+      <MotionRouterLink to={to} onClick={onClick} {...shared}>
         {content}
-      </MotionLink>
+      </MotionRouterLink>
     );
   }
 

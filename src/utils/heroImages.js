@@ -1,6 +1,8 @@
-// Hero photos, pre-resized to WIDTHS and encoded as AVIF and WebP
+// Rally photos, pre-resized to WIDTHS and encoded as AVIF and WebP
 // (src/assets/hero/<name>-<width>.<format>). The placeholder is a 24px-wide
-// preview shown blurred while the full image loads.
+// preview shown blurred while the full image loads. car3 also has a cut-out
+// of the car alone (car3-cutout-<width>.webp, same frame as the photo, the
+// rest transparent) that the hero layers over its stripes.
 const WIDTHS = [640, 1280, 1920, 2560];
 const FALLBACK_WIDTH = 1280;
 
@@ -44,3 +46,12 @@ export const heroImages = photos.map(({ name, placeholder }) => ({
   webpSrcSet: srcSet(name, "webp"),
   fallbackSrc: fileUrl(name, FALLBACK_WIDTH, "webp"),
 }));
+
+export const photoByName = (name) =>
+  heroImages.find((photo) => photo.name === name);
+
+// the #94 Fiesta cut out of car3, to sit on top of the hero stripes
+export const heroCarCutout = {
+  webpSrcSet: srcSet("car3-cutout", "webp"),
+  fallbackSrc: fileUrl("car3-cutout", FALLBACK_WIDTH, "webp"),
+};

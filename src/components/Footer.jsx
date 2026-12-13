@@ -5,19 +5,12 @@ import Icon from "./Icon";
 import Perks from "./Perks";
 import Button from "./button/Button";
 import { BRAND, footerCopy } from "../content/copy";
-import { fadeIn } from "../utils/reveal";
+import { reveal } from "../utils/reveal";
 import { ROUTE } from "../utils/routes";
 
-// Entrance order (ms). Call to action: heading, tagline, button.
-// Bottom bar: email, logo, credit.
-const REVEAL = {
-  ctaHeading: { delay: 500, duration: 1000 },
-  ctaTagline: { delay: 1000, duration: 1000 },
-  ctaButton: { delay: 1500, duration: 1000 },
-  contact: { delay: 500, duration: 1000 },
-  logo: { delay: 700, duration: 1000 },
-  credit: { delay: 1200, duration: 1000 },
-};
+// Entrance delays (ms) for the call to action: heading, tagline, button.
+// The bottom bar (email, logo, credit) stays still.
+const REVEAL = { ctaHeading: 0, ctaTagline: 80, ctaButton: 160 };
 
 const Footer = () => {
   const { pathname } = useLocation();
@@ -36,11 +29,12 @@ const Footer = () => {
               <div className="content">
                 <m.h2
                   className="fancy"
-                  {...fadeIn({ from: "bottom", ...REVEAL.ctaHeading })}
+                  {...reveal({ delay: REVEAL.ctaHeading })}
                 >
-                  {footerCopy.ctaStart} <span>{BRAND}</span> {footerCopy.ctaEnd}
+                  {footerCopy.ctaStart}{" "}
+                  <span className="accent-red">{footerCopy.ctaHighlight}</span>
                 </m.h2>
-                <m.p {...fadeIn({ from: "bottom", ...REVEAL.ctaTagline })}>
+                <m.p {...reveal({ delay: REVEAL.ctaTagline })}>
                   {footerCopy.ctaTagline}
                 </m.p>
               </div>
@@ -48,7 +42,8 @@ const Footer = () => {
                 <Button
                   label={footerCopy.cta}
                   to={ROUTE.price}
-                  {...REVEAL.ctaButton}
+                  className="button-dark"
+                  revealDelay={REVEAL.ctaButton}
                 />
               </div>
             </>
@@ -56,20 +51,15 @@ const Footer = () => {
         </div>
       )}
       <div className="footer-bottom">
-        <m.div
-          className="footer-contact"
-          {...fadeIn({ from: "left", ...REVEAL.contact })}
-        >
+        <div className="footer-contact">
           <Icon icon={faEnvelope} />
           <p>{footerCopy.supportEmail}</p>
-        </m.div>
+        </div>
         <div className="footer-credit">
-          <m.p className="footer-logo fancy" {...fadeIn(REVEAL.logo)}>
-            {BRAND}
-          </m.p>
-          <m.p className="footer-copyright" {...fadeIn(REVEAL.credit)}>
+          <p className="footer-logo fancy">{BRAND}</p>
+          <p className="footer-copyright">
             {footerCopy.credit(new Date().getFullYear())}
-          </m.p>
+          </p>
         </div>
       </div>
     </footer>

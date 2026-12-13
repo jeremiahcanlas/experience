@@ -1,5 +1,4 @@
-// Breakpoints (min widths). screen-lg-min is also exported to JS through
-// tokens.module.scss.
+// Breakpoints (min widths).
 $screen-sm-min: 688px;
 $screen-md-min: 768px;
 $screen-lg-min: 900px;
@@ -13,6 +12,9 @@ $screen-mobile-landscape: 400px;
 // dvh resizes every section while the toolbars move). While the toolbars are
 // showing, the bottom of a section sits behind them.
 $full-screen-height: 100lvh;
+
+// The fixed nav bar's height; sections that start under it pad by this much.
+$nav-height: 5rem;
 
 @mixin sm {
   @media (width >= #{$screen-sm-min}) {

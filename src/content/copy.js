@@ -12,38 +12,44 @@ export const navCopy = {
 };
 
 export const heroCopy = {
-  titleStart: "INTERACTIVE",
-  titleHighlight: " RALLY ",
-  titleEnd: "EXPERIENCE",
-  taglineLines: [
-    "Experience breathtaking rally like never",
-    "before and from the comfort of your own home",
-  ],
-  cta: "Learn More",
+  tag: "INTERACTIVE RALLY EXPERIENCE",
+  titleLines: ["FULL", "SEND,"],
+  titleHighlightLines: ["FROM", "HOME."],
+  tagline:
+    "Experience breathtaking rally like never before, from the comfort of your own home.",
+  cta: "See packages",
+  secondaryCta: "Learn more",
+  photoAlt:
+    "The number 94 Ford Fiesta rally car sliding through a gravel forest corner",
 };
 
 export const soundCopy = {
-  title: "EXCEPTIONAL SOUND",
+  titleStart: "EXCEPTIONAL",
+  titleHighlight: "SOUND",
+  imageAlt:
+    "The Hyundai i20 rally car kicking up a dust cloud on a forest stage",
   taglineLines: ["Experience live versions of your", "favourite rally team"],
   scrollLabel: "Scroll to front row seats",
 };
 
 export const frontRowCopy = {
-  title: "FRONT ROW SEATS",
+  titleStart: "FRONT ROW",
+  titleHighlight: "SEATS",
   tagline: "Experience rally racing up close and personal.",
   cta: "try it now",
 };
 
 export const reviewsCopy = {
-  title: "REVIEWS",
-  imageAlt: "thumbs up",
+  titleStart: "FAN",
+  titleHighlight: "REVIEWS",
   ratingLabel: (rate, max) => `${rate} out of ${max} stars`,
 };
 
 export const priceCopy = {
-  title: "PRICING",
+  titleStart: "CHOOSE YOUR",
+  titleHighlight: "NUMBER",
   tagline: "Choose from three subscription based payment models.",
-  recommended: "MOST POPULAR ✨",
+  recommended: "MOST POPULAR",
   free: "FREE",
   select: "select",
 };
@@ -53,6 +59,7 @@ const DATE_PLACEHOLDER = " MM/YY";
 
 export const paymentCopy = {
   title: "PAYMENT",
+  demoTag: "DEMO ONLY · NO CARD NEEDED",
   planStep: "1. Select your plan",
   billingStep: "2. Billing Information",
   creditStep: "3. Credit Information",
@@ -72,26 +79,26 @@ export const paymentCopy = {
   termsOfService: "Terms of Service",
   privacyPolicy: "Privacy Policy",
   checkout: "Checkout",
-  loaderAlt: "nyancat",
   addingMembership: (tierName) =>
     `ADDING ${tierName.toUpperCase()} MEMBERSHIP...`,
   processing: "Processing your order...",
   thanks: "Thank you,",
   subscribed: "Thank you for subscribing.",
-  detailsIntro: "Please find your",
-  detailsHighlight: "order details",
-  detailsOutro: "below:",
-  orderNumber: "Order Number:",
-  membership: "Membership:",
-  startDate: "Start date:",
+  confirmedTag: "ORDER CONFIRMED",
+  ticketTitle: "ENTRY CONFIRMED",
+  orderNumber: "ORDER NUMBER",
+  membership: "MEMBERSHIP",
+  startDate: "START DATE",
+  streaming: "STREAMING",
   emailed: "We've emailed a copy of this invoice to",
   downloadApp: "download app",
+  backHome: "back to home",
   dateLocale: "en-US",
 };
 
 export const footerCopy = {
-  ctaStart: "GET",
-  ctaEnd: "NOW",
+  ctaStart: "GET IT",
+  ctaHighlight: "NOW.",
   ctaTagline: "Purchase and download the app",
   cta: "try it now",
   supportEmail: "SUPPORT@EXPERIENCERALLY.COM",

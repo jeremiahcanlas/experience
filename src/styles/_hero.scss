@@ -2,80 +2,242 @@
 @use "typography" as *;
 @use "viewport" as *;
 
-.hero-container {
-  display: flex;
-  height: $full-screen-height;
-  width: 100%;
-  position: relative;
-  margin: 0;
-  overflow: clip; // keeps the scaled-up blurred placeholder inside the hero
+// The four-line title is sized by the screen's height as well as its width,
+// so the whole hero (tag, title, tagline, buttons) fits on one screen.
+$title-size: clamp(56px, min(10vw, 12vh), 150px);
+$title-size-phone: clamp(48px, 9vh, 80px);
+$photo-strip-min-height: 180px;
+// Phones: the yellow, white and red edge along the top of the photo strip.
+// It slopes up to the right, and $edge-right-top keeps it inside the strip at
+// the right edge, so all three bands run the full width.
+$edge-right-top: 10px;
+$edge-rise: min(7vw, 56px);
+$edge-band: 8px;
+// The strip can start on a fractional pixel, where the polygon's own top edge
+// is anti-aliased and lets a hairline of photo show. Starting it above the
+// strip keeps that edge outside the box.
+$edge-bleed: -1px;
 
-  .image {
-    position: absolute;
-    height: $full-screen-height;
-    width: 100%;
-    object-fit: cover;
-    z-index: -1;
+// A shape covering the strip from its top down to the slanted line, which
+// sits $depth below the yellow edge. Drawn with clip-path rather than a hard-
+// stop gradient: clip-path edges are anti-aliased, gradient stops are not.
+@function edge-polygon($depth) {
+  @return polygon(
+    0 $edge-bleed,
+    100% $edge-bleed,
+    100% calc(#{$edge-right-top} + #{$depth}),
+    0 calc(#{$edge-right-top} + #{$edge-rise} + #{$depth})
+  );
+}
+
+// room for the comma's tail below "SEND," (Anton's comma drops ~0.15em)
+$title-comma-gap: 0.18em;
+
+// Phones: navy text on a yellow panel, with the photo as a strip below it
+// under a slanted yellow, white and red edge. From lg up: the photo fills the
+// hero, the stripes run down the middle and the cut-out car sits on top.
+.hero-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  overflow: clip; // keeps the stripes and the blurred placeholder inside
+  background: $yellow;
+  color: $navy;
+  // min-height, not height: if the content can't fit (a very short
+  // window), the hero grows instead of cutting off the buttons
+  min-height: $full-screen-height;
+  box-sizing: border-box;
+  border-bottom: 12px solid $navy;
+
+  @include lg {
+    justify-content: center;
+    background: $navy;
+    color: $white;
   }
 
-  // blurred low-res preview shown until .image has loaded
+  .hero-art {
+    position: relative;
+    order: 2;
+    // phones: the photo strip takes whatever height the text leaves
+    flex: 1;
+    min-height: $photo-strip-min-height;
+    overflow: clip;
+
+    @include lg {
+      position: absolute;
+      inset: 0;
+      height: auto;
+    }
+  }
+
+  // the photo and the cut-out car share one frame, so they always line up
+  .hero-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 95% 80%;
+
+    @include lg {
+      object-position: 30% 60%;
+    }
+  }
+
+  // blurred low-res preview shown until the photo has loaded
   .image-placeholder {
     position: absolute;
     inset: 0;
     background-size: cover;
-    background-position: center;
+    background-position: 95% 80%;
     filter: blur(24px);
     transform: scale(1.1);
-    z-index: -2;
+
+    @include lg {
+      background-position: 30% 60%;
+    }
   }
 
-  .main {
+  // phones: the shade itself is the red band, with white and yellow stacked
+  // on top of it by the pseudo-elements
+  .hero-shade {
     position: absolute;
-    text-align: center;
+    inset: 0;
+    background: $red;
+    clip-path: edge-polygon(2 * $edge-band);
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    &::before {
+      background: $white;
+      clip-path: edge-polygon($edge-band);
+    }
+
+    &::after {
+      background: $yellow;
+      clip-path: edge-polygon(0px);
+    }
+
+    // lg: a navy fade behind the text instead
+    @include lg {
+      background: linear-gradient(
+        90deg,
+        rgba($navy, 0.92) 0%,
+        rgba($navy, 0.75) 32%,
+        rgba($navy, 0) 62%
+      );
+      clip-path: none;
+
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+  }
+
+  .hero-stripes {
+    display: none;
+
+    @include lg {
+      display: flex;
+      position: absolute;
+      left: 52%;
+      top: -10%;
+      height: 120%;
+      width: 320px;
+    }
+  }
+
+  .hero-content {
+    position: relative;
+    order: 1;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    background-color: rgba($black, 0.6);
+    gap: 1.5rem;
+    // clears the fixed nav bar
+    padding: calc(#{$nav-height} + 1.5rem) 1.5rem 1.5rem;
+
+    @include lg {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: calc(#{$nav-height} + 2rem) 2rem 3rem;
+      box-sizing: border-box;
+
+      > * {
+        max-width: 560px;
+      }
+    }
 
     h1 {
-      font-family: $bold;
-      font-size: 2rem;
-      letter-spacing: 5px;
-      padding: 0 1rem;
-
-      color: $gray-800;
-      cursor: default;
-
-      @include md {
-        font-size: 2em;
-      }
+      margin: 0;
+      font-size: $title-size-phone;
+      line-height: 0.88;
 
       @include lg {
-        font-size: 3rem;
+        font-size: $title-size;
+      }
+
+      // its own block so only this gap opens up: the tight line-height
+      // otherwise lets the comma after "SEND" hang into "FROM"
+      .accent {
+        display: block;
+        margin-top: $title-comma-gap;
+        color: $red;
+
+        @include lg {
+          color: $yellow;
+        }
       }
     }
 
-    p {
-      @include light-body-text;
-      margin-bottom: 2rem;
-      padding: 0 1rem;
-      cursor: default;
+    .hero-tagline {
+      margin: 0;
+      max-width: 420px;
+      font-family: $font;
+      font-size: 1.0625rem;
+      font-weight: 500;
+      line-height: 1.55;
 
-      @include md {
-        padding: 0;
+      @include lg {
+        font-size: 1.1875rem;
+        font-weight: 400;
+        color: $mist;
       }
     }
 
-    .button-label {
-      @include light-body-text;
-      // a wider button on phones
-      padding: 0 1rem;
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
 
-      @include md {
-        padding: 0;
+    // navy buttons on the yellow phone panel, livery ones on the photo
+    .hero-cta {
+      @media (width < #{$screen-lg-min}) {
+        background: $navy;
+        border-color: $navy;
+        color: $white;
+      }
+    }
+
+    .hero-secondary {
+      @media (width < #{$screen-lg-min}) {
+        border-color: $navy;
+        color: $navy;
+
+        &:hover,
+        &:focus-visible {
+          background: $navy;
+          color: $white;
+        }
       }
     }
   }

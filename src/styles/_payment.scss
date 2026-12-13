@@ -2,179 +2,185 @@
 @use "typography" as *;
 @use "viewport" as *;
 
+// How long each loader step lasts (LOADER_MS in Payment.jsx), so the
+// loader's bar fills just as the next screen appears.
+$loader-ms: 3000ms;
+
 .payment {
-  max-width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 4rem 3rem;
+  min-height: $full-screen-height;
+  width: 100%;
+  background: $navy;
+  color: $white;
+  font-family: $font;
+  box-sizing: border-box;
 
   h1 {
-    letter-spacing: 7px;
-    margin-bottom: 3rem;
-    font-family: $bold;
-    -webkit-text-stroke: 0.06em $black;
+    margin: 0.75rem 0 2rem;
+    font-size: clamp(3rem, 7vw, 5rem);
+    line-height: 0.95;
   }
 
+  // ---------- checkout form ----------
   .payment-form {
-    font-family: $font;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 7.5rem 1.5rem 5rem;
 
-    input:invalid {
-      border: 0.2em solid $red;
+    @include lg {
+      padding: 9rem 2rem 6rem;
+    }
+
+    form {
+      background: $white;
+      color: $navy;
+      border-radius: 0.75rem;
+      border-top: 10px solid $yellow;
+      padding: 2rem 1.5rem;
+
+      @include md {
+        padding: 2.5rem;
+      }
+    }
+
+    // the step headings: "1. Select your plan" and so on
+    .tiers > p,
+    .credentials p:not(.field-error) {
+      margin: 0 0 1rem;
+      font-family: $logo;
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      color: $navy;
     }
 
     .tiers {
-      margin-bottom: 3rem;
+      margin-bottom: 2.5rem;
+    }
 
-      p {
-        font-size: 1rem;
-        letter-spacing: 2px;
+    .labels {
+      display: grid;
+      gap: 0.75rem;
 
-        @include md {
-          font-size: 1.3rem;
+      @include md {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    // each plan is a card; its top border takes the plan's colour (set in
+    // CheckoutForm.jsx) and the whole card turns navy once chosen
+    .plan-option {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 1rem 1.25rem;
+      border: 2px solid $mist;
+      border-top: 6px solid $yellow;
+      border-radius: 0.5rem;
+      cursor: pointer;
+
+      input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .plan-option-name {
+        font-family: $logo;
+        font-size: 1.5rem;
+        text-transform: uppercase;
+      }
+
+      .plan-option-summary {
+        font-size: 0.875rem;
+        color: $ink-soft;
+      }
+
+      &:has(input:checked) {
+        background: $navy;
+        border-color: $navy;
+        color: $white;
+
+        .plan-option-summary {
+          color: $mist;
         }
       }
 
-      .labels {
-        display: flex;
-        flex-direction: column;
-
-        @include md {
-          flex-direction: row;
-        }
-
-        label {
-          font-weight: 700;
-          margin: 0.2rem 0;
-          letter-spacing: 3.7px;
-          text-transform: uppercase;
-
-          @include md {
-            margin: 0 1rem;
-          }
-
-          input {
-            margin: 0 0.5rem 0 0;
-            max-width: 1rem;
-          }
-
-          // the selected plan shows a filled dot in place of its radio
-          .icon {
-            display: none;
-            margin-right: 0.2rem;
-          }
-
-          input:checked {
-            display: none;
-          }
-
-          input:checked + .icon {
-            display: inline-block;
-          }
-        }
+      &:has(input:focus-visible) {
+        outline: 3px solid $red;
+        outline-offset: 2px;
       }
     }
 
     // billing and card details, side by side on wider screens
     .credentials {
-      display: flex;
-      flex-direction: column;
-      justify-content: left;
-      margin-bottom: 2rem;
+      display: grid;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
 
       @include md {
-        flex-direction: row;
-      }
-
-      p {
-        font-size: 1rem;
-        letter-spacing: 2px;
-
-        @include md {
-          font-size: 1.3rem;
-          letter-spacing: 2px;
-        }
-      }
-
-      .billing,
-      .credit {
-        display: flex;
-        flex-direction: column;
-      }
-
-      .field {
-        display: inline-block;
-        overflow: hidden;
-        height: 4rem;
-
-        input {
-          border: 1px solid $black;
-          width: 80%;
-          height: 40%;
-
-          @include md {
-            max-width: 80%;
-          }
-
-          &:focus {
-            border-bottom: 3px solid $yellow;
-          }
-        }
-        // after the :focus rule above so the error border wins
-        input.invalid {
-          border: 2px solid $red;
-        }
-
-        label {
-          display: block;
-          font-size: 0.7rem;
-          font-weight: 600;
-          margin-bottom: 0.4rem;
-        }
-
-        .field-error {
-          margin: 0;
-          font-size: 0.5em;
-        }
-      }
-
-      .credit {
-        @include md {
-          margin-left: 10%;
-        }
-      }
-
-      // two fields that share a row on wider screens
-      .split {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-
-        @include md {
-          flex-direction: row;
-        }
-
-        .field {
-          input {
-            width: 40%;
-
-            @include sm {
-              width: 50%;
-            }
-          }
-        }
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
       }
     }
 
-    .terms {
-      width: 80%;
-      font-size: 0.7rem;
-      letter-spacing: 2px;
+    .field {
+      margin-bottom: 1rem;
 
-      @include md {
-        width: 40%;
+      label {
+        display: block;
+        margin-bottom: 0.35rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: $ink-soft;
       }
+
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0.7rem 0.8rem;
+        border: 2px solid $mist;
+        border-radius: 0.35rem;
+        font: inherit;
+        color: $navy;
+        background: $white;
+
+        &:focus {
+          outline: none;
+          border-color: $navy;
+        }
+
+        &:disabled {
+          background: rgba($mist, 0.35);
+          color: $ink-soft;
+        }
+      }
+
+      // after the :focus rule above so the error border wins
+      input.invalid {
+        border-color: $red;
+      }
+
+      .field-error {
+        margin: 0.35rem 0 0;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: $red;
+      }
+    }
+
+    // two fields that share a row
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .terms {
+      margin: 0;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: $ink-soft;
 
       span {
         color: $link;
@@ -184,73 +190,199 @@
     }
 
     .payment-btn {
-      margin-top: 2rem;
+      margin-top: 1.5rem;
     }
   }
 
+  // ---------- loader ----------
   .loader {
-    margin: auto;
-    display: flex;
-    align-content: center;
-    justify-content: center;
-    height: $full-screen-height;
-    text-align: center;
-
-    .loader-content {
-      margin: auto;
-
-      h2 {
-        font-size: 1rem;
-        margin: 0;
-        font-family: $font;
-      }
-      img {
-        max-width: 250px;
-      }
-    }
-  }
-
-  .confirmation-page {
+    position: relative;
     min-height: $full-screen-height;
     display: flex;
-    flex-direction: column;
+    align-items: center;
     justify-content: center;
-    align-content: center;
+    overflow: hidden;
+    text-align: center;
 
-    .icon {
-      font-size: 2em;
-      margin-bottom: 0.5em;
+    .loader-stripes {
+      position: absolute;
+      inset: -10% auto -10% 0;
+      display: flex;
+      gap: 18px;
+      width: 260px;
+      animation: loader-sweep 1.6s linear infinite;
+      opacity: 0.9;
+
+      .loader-stripe {
+        transform: skewX(-24deg);
+      }
+
+      .stripe-yellow {
+        flex: 3;
+        background: $yellow;
+      }
+
+      .stripe-white {
+        flex: 1;
+        background: $white;
+      }
+
+      .stripe-red {
+        flex: 1;
+        background: $red;
+      }
     }
 
-    h1 {
-      font-size: 1.6em;
+    .loader-content {
+      position: relative;
+      padding: 0 1.5rem;
+    }
+
+    h2 {
       margin: 0;
-      letter-spacing: 2px;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1;
+      text-shadow: 0 0 24px $navy;
+    }
 
-      @include md {
-        font-size: 2.3rem;
-      }
+    .loader-bar {
+      width: min(320px, 70vw);
+      height: 8px;
+      margin: 1.5rem auto 0;
+      background: rgba($white, 0.15);
+      transform: skewX(-24deg);
+
       span {
-        text-transform: capitalize;
+        display: block;
+        height: 100%;
+        background: $yellow;
+        animation: loader-fill $loader-ms linear forwards;
+      }
+    }
+  }
+
+  // ---------- confirmation ----------
+  .confirmation-page {
+    min-height: $full-screen-height;
+    padding: 7.5rem 1.5rem 5rem;
+    box-sizing: border-box;
+
+    @include lg {
+      padding: 9rem 2rem 6rem;
+    }
+
+    .confirmation {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    h1 span {
+      color: $yellow;
+      text-transform: capitalize;
+    }
+
+    .confirmation-intro {
+      margin: -1rem 0 2rem;
+      font-size: 1.125rem;
+      color: $mist;
+    }
+  }
+
+  // the entry ticket: a white card with a navy stub and a dashed tear line
+  .ticket {
+    background: $white;
+    color: $navy;
+    border-radius: 0.75rem;
+    overflow: hidden;
+
+    .ticket-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: $yellow;
+      border-bottom: 3px dashed $navy;
+
+      p {
+        margin: 0;
+        font-family: $logo;
+        font-size: 1.5rem;
       }
     }
 
-    .membership-tier {
-      text-transform: uppercase;
+    .ticket-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin: 0;
+      padding: 1.5rem;
+
+      dt {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: $ink-soft;
+      }
+
+      dd {
+        margin: 0.25rem 0 0;
+        font-weight: 700;
+        font-size: 1.05rem;
+      }
+
+      .membership-tier {
+        font-family: $logo;
+        font-weight: normal;
+        font-size: 1.5rem;
+        text-transform: uppercase;
+        color: $red;
+      }
     }
 
-    p {
-      font-family: $font;
-    }
-    .order-details {
-      border: 1px solid $black;
-      border-radius: 0.2em;
-      padding: 0.5em;
-    }
+    .ticket-email {
+      margin: 0;
+      padding: 1rem 1.5rem 1.5rem;
+      font-size: 0.9rem;
+      color: $ink-soft;
 
-    .confirm-btn {
-      font-family: $font;
-      margin: 2em auto 0 auto;
+      b {
+        color: $navy;
+      }
     }
+  }
+
+  .confirmation-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+}
+
+@keyframes loader-sweep {
+  from {
+    transform: translateX(-120%);
+  }
+
+  to {
+    transform: translateX(calc(100vw + 20%));
+  }
+}
+
+@keyframes loader-fill {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .payment .loader .loader-stripes {
+    animation: none;
+    transform: translateX(10vw);
   }
 }

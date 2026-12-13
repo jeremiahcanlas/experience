@@ -1,11 +1,9 @@
 import * as m from "motion/react-m";
 import { perks } from "../content/perks";
-import { fadeIn } from "../utils/reveal";
+import { reveal, STAGGER_MS } from "../utils/reveal";
 import { SCROLL_TARGET } from "../utils/sections";
 
-// the perks fade up one after another
-const REVEAL = { perk: { duration: 600 }, perkStagger: 90 };
-
+// the perks rise in one after another
 const Perks = ({ ref }) => (
   <section className="perks-container" id={SCROLL_TARGET.perks} ref={ref}>
     <div className="perks-content">
@@ -14,14 +12,10 @@ const Perks = ({ ref }) => (
           <m.div
             className="perk"
             key={perk.title}
-            {...fadeIn({
-              from: "bottom",
-              ...REVEAL.perk,
-              delay: (index + 1) * REVEAL.perkStagger,
-            })}
+            {...reveal({ delay: index * STAGGER_MS })}
           >
-            <div className="border" style={{ borderColor: perk.color }}></div>
-            <h3 style={{ color: perk.color }}>{perk.title}</h3>
+            <div className="border"></div>
+            <h3>{perk.title}</h3>
             <p>{perk.content}</p>
           </m.div>
         ))}

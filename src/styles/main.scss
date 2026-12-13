@@ -17,30 +17,15 @@ html {
   overflow-x: hidden;
   // reserve the scrollbar's space so hiding it doesn't shift the layout
   scrollbar-gutter: stable;
-}
-
-// The landing page snaps one full-screen section at a time; other pages
-// scroll freely.
-html:has(.landing) {
-  scroll-snap-type: y mandatory;
-
-  .landing > * {
-    scroll-snap-align: start;
-  }
-
-  // the footer is shorter than the screen, so align its bottom edge
-  .footer {
-    scroll-snap-align: end;
-  }
+  // in-page jumps (scrollToSection, #anchors) stop below the fixed nav bar
+  // instead of tucking the section's top under it
+  scroll-padding-top: $nav-height;
 }
 
 // The page behind the open nav menu doesn't scroll. .nav-cover only exists
-// while the menu is open (or animating closed). Snapping is paused too:
-// Chrome's snap-aware keyboard scrolling ignores overflow: hidden. This must
-// come after the snap rule above to override it.
+// while the menu is open (or animating closed).
 html:has(.nav-cover) {
   overflow: hidden;
-  scroll-snap-type: none;
 }
 
 // placeholder while a lazily loaded page downloads (see App.jsx)
