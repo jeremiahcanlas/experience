@@ -1,12 +1,10 @@
-@use "colors" as *;
-@use "typography" as *;
 @use "viewport" as *;
 
 // The menu cover grows from the hamburger button's centre, out to a radius
 // that reaches the farthest corner of the screen.
 $cover-origin-right: 3rem;
-$cover-origin-top: $nav-height * 0.5;
-$cover-radius: hypot(100vw, #{$full-screen-height});
+$cover-origin-top: calc(var(--nav-height) * 0.5);
+$cover-radius: hypot(100vw, var(--full-screen-height));
 
 .nav {
   display: flex;
@@ -15,22 +13,22 @@ $cover-radius: hypot(100vw, #{$full-screen-height});
   align-items: center;
   box-sizing: border-box;
   width: 100%;
-  padding: 0 1.5rem;
-  height: $nav-height;
+  padding: 0 var(--page-gutter);
+  height: var(--nav-height);
   z-index: 2;
   position: fixed;
   transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
+    background-color var(--duration-medium) var(--ease-standard),
+    color var(--duration-medium) var(--ease-standard);
 
   @include lg {
-    padding: 0 2rem;
+    padding: 0 var(--page-gutter-wide);
   }
 
   // a solid navy bar with the livery's yellow edge once the hero is behind
   &.nav-solid {
-    background: $navy;
-    box-shadow: inset 0 -4px 0 $yellow;
+    background: var(--color-navy);
+    box-shadow: inset 0 -4px 0 var(--color-yellow);
   }
 
   // phones: the hero's top is a yellow panel, so the brand and menu go navy,
@@ -39,35 +37,35 @@ $cover-radius: hypot(100vw, #{$full-screen-height});
     @media (width < #{$screen-lg-min}) {
       .nav-brand span,
       .hamburger {
-        color: $navy;
+        color: var(--color-navy);
       }
     }
   }
 
   .hamburger {
     z-index: 3;
-    color: $white;
+    color: var(--color-white);
     cursor: pointer;
 
     // sized to the glyph, so the whole icon is the click target
     .icon {
       width: auto;
-      font-size: 1.75rem;
+      font-size: var(--font-size-heading);
     }
 
     &:hover {
-      color: $yellow;
+      color: var(--color-yellow);
     }
   }
 
   .nav-brand {
-    letter-spacing: 3px;
-    font-family: $logo;
+    letter-spacing: var(--letter-spacing-tag);
+    font-family: var(--font-display);
     cursor: pointer;
 
     span {
-      color: $white;
-      font-size: 1.75rem;
+      color: var(--color-white);
+      font-size: var(--font-size-heading);
     }
   }
 
@@ -80,7 +78,7 @@ $cover-radius: hypot(100vw, #{$full-screen-height});
     right: 0;
     z-index: -10;
     width: 100%;
-    height: $full-screen-height;
+    height: var(--full-screen-height);
     overflow: clip; // the circle is far bigger than the screen
 
     .nav-cover-circle {
@@ -90,7 +88,7 @@ $cover-radius: hypot(100vw, #{$full-screen-height});
       width: calc(2 * #{$cover-radius});
       aspect-ratio: 1;
       border-radius: 50%;
-      background: $navy;
+      background: var(--color-navy);
     }
 
     // the three livery stripes down the right-hand side of the open menu
@@ -100,11 +98,11 @@ $cover-radius: hypot(100vw, #{$full-screen-height});
       background-image: linear-gradient(
         100deg,
         transparent 0 70%,
-        $yellow 70% 82%,
+        var(--color-yellow) 70% 82%,
         transparent 82% 84%,
-        $white 84% 88%,
+        var(--color-white) 84% 88%,
         transparent 88% 90%,
-        $red 90% 94%,
+        var(--color-red) 90% 94%,
         transparent 94%
       );
     }
@@ -125,13 +123,13 @@ $cover-radius: hypot(100vw, #{$full-screen-height});
         button {
           margin: 0;
           display: inline-block;
-          font-family: $logo;
-          font-size: 3.5rem;
+          font-family: var(--font-display);
+          font-size: var(--font-size-display-sm);
           letter-spacing: 2px;
           line-height: 1.1;
-          color: $white;
-          transform: skewX(-8deg);
-          transition: color 0.2s ease;
+          color: var(--color-white);
+          transform: skewX(var(--skew-heading));
+          transition: color var(--duration-fast) var(--ease-standard);
           cursor: pointer;
         }
 
@@ -139,7 +137,7 @@ $cover-radius: hypot(100vw, #{$full-screen-height});
         button:hover,
         a:focus-visible,
         button:focus-visible {
-          color: $yellow;
+          color: var(--color-yellow);
         }
       }
     }

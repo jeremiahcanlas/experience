@@ -1,9 +1,10 @@
-// Rally photos, pre-resized to WIDTHS and encoded as AVIF and WebP
+import { HERO_IMAGE_WIDTHS } from "./heroImageWidths";
+
+// Rally photos, pre-resized to HERO_IMAGE_WIDTHS and encoded as AVIF and WebP
 // (src/assets/hero/<name>-<width>.<format>). The placeholder is a 24px-wide
 // preview shown blurred while the full image loads. car3 also has a cut-out
 // of the car alone (car3-cutout-<width>.webp, same frame as the photo, the
 // rest transparent) that the hero layers over its stripes.
-const WIDTHS = [640, 1280, 1920, 2560];
 const FALLBACK_WIDTH = 1280;
 
 const files = import.meta.glob("../assets/hero/*.{avif,webp}", {
@@ -19,7 +20,9 @@ const fileUrl = (name, width, format) => {
 };
 
 const srcSet = (name, format) =>
-  WIDTHS.map((width) => `${fileUrl(name, width, format)} ${width}w`).join(", ");
+  HERO_IMAGE_WIDTHS.map(
+    (width) => `${fileUrl(name, width, format)} ${width}w`,
+  ).join(", ");
 
 const photos = [
   {

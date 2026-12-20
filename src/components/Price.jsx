@@ -30,15 +30,13 @@ const Price = ({ onSection, onSelectPlan }) => {
           <m.div
             className={plan.recommended ? "plan plan-recommended" : "plan"}
             key={plan.id}
-            style={{ borderTopColor: plan.color }}
+            data-accent={plan.accent}
             {...reveal({ delay: REVEAL.firstPlan + index * STAGGER_MS })}
           >
             {plan.recommended && (
               <p className="plan-badge">{priceCopy.recommended}</p>
             )}
-            <p className="plan-number" style={{ color: plan.color }}>
-              {String(index + 1).padStart(2, "0")}
-            </p>
+            <p className="plan-number">{String(index + 1).padStart(2, "0")}</p>
             <h2 className="plan-name fancy">{plan.tier}</h2>
             <p className="plan-duration">{plan.duration}</p>
             <p className="plan-price">

@@ -6,15 +6,14 @@ import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import Main from "./components/Main";
 import ScrollToTop from "./components/ScrollToTop";
+import { ROUTE } from "./utils/routes";
+import { SECTION } from "./utils/sections";
 
 // The landing page ships in the main bundle; the other pages are downloaded
 // the first time they're visited.
 const Price = lazy(() => import("./components/Price"));
 const Payment = lazy(() => import("./components/Payment"));
 const NotFound = lazy(() => import("./components/NotFound"));
-
-import { ROUTE } from "./utils/routes";
-import { SECTION } from "./utils/sections";
 
 // the plan pre-selected at checkout when none was chosen on the price page
 const DEFAULT_PLAN_ID = "advanced";

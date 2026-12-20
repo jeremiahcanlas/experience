@@ -66,6 +66,7 @@ const Payment = ({ planId, onSelectPlan, onSection }) => {
     [STEP.addingPlan]: (
       <PaymentLoader
         message={paymentCopy.addingMembership(selectedPlan.tier)}
+        durationMs={LOADER_MS}
       />
     ),
     [STEP.form]: (
@@ -75,7 +76,9 @@ const Payment = ({ planId, onSelectPlan, onSection }) => {
         onSubmit={placeOrder}
       />
     ),
-    [STEP.processing]: <PaymentLoader message={paymentCopy.processing} />,
+    [STEP.processing]: (
+      <PaymentLoader message={paymentCopy.processing} durationMs={LOADER_MS} />
+    ),
     [STEP.confirmed]: (
       <OrderConfirmation
         order={order}

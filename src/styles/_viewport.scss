@@ -1,26 +1,7 @@
-// Breakpoints (min widths).
-$screen-sm-min: 688px;
+// Breakpoints (min widths). Media queries can't read custom properties, so
+// these stay Sass variables; tokens.module.scss hands $screen-lg-min to JS.
 $screen-md-min: 768px;
 $screen-lg-min: 900px;
-
-// phones held sideways have very little height
-$screen-mobile-landscape: 400px;
-
-// Height of a full-screen section. lvh is the screen height with the mobile
-// browser toolbars hidden, so sections still fill the screen after the
-// toolbars slide away during scrolling (svh would leave a gap below them, and
-// dvh resizes every section while the toolbars move). While the toolbars are
-// showing, the bottom of a section sits behind them.
-$full-screen-height: 100lvh;
-
-// The fixed nav bar's height; sections that start under it pad by this much.
-$nav-height: 5rem;
-
-@mixin sm {
-  @media (width >= #{$screen-sm-min}) {
-    @content;
-  }
-}
 
 @mixin md {
   @media (width >= #{$screen-md-min}) {
@@ -30,13 +11,6 @@ $nav-height: 5rem;
 
 @mixin lg {
   @media (width >= #{$screen-lg-min}) {
-    @content;
-  }
-}
-
-// mobile landscape
-@mixin ls {
-  @media (height <= #{$screen-mobile-landscape}) {
     @content;
   }
 }

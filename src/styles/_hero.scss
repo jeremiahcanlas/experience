@@ -1,5 +1,3 @@
-@use "colors" as *;
-@use "typography" as *;
 @use "viewport" as *;
 
 // The four-line title is sized by the screen's height as well as its width,
@@ -43,18 +41,18 @@ $title-comma-gap: 0.18em;
   width: 100%;
   margin: 0;
   overflow: clip; // keeps the stripes and the blurred placeholder inside
-  background: $yellow;
-  color: $navy;
+  background: var(--color-yellow);
+  color: var(--color-navy);
   // min-height, not height: if the content can't fit (a very short
   // window), the hero grows instead of cutting off the buttons
-  min-height: $full-screen-height;
+  min-height: var(--full-screen-height);
   box-sizing: border-box;
-  border-bottom: 12px solid $navy;
+  border-bottom: 12px solid var(--color-navy);
 
   @include lg {
     justify-content: center;
-    background: $navy;
-    color: $white;
+    background: var(--color-navy);
+    color: var(--color-white);
   }
 
   .hero-art {
@@ -90,6 +88,7 @@ $title-comma-gap: 0.18em;
   .image-placeholder {
     position: absolute;
     inset: 0;
+    background-image: var(--placeholder-image); // set in Hero.jsx
     background-size: cover;
     background-position: 95% 80%;
     filter: blur(24px);
@@ -105,7 +104,7 @@ $title-comma-gap: 0.18em;
   .hero-shade {
     position: absolute;
     inset: 0;
-    background: $red;
+    background: var(--color-red);
     clip-path: edge-polygon(2 * $edge-band);
 
     &::before,
@@ -116,12 +115,12 @@ $title-comma-gap: 0.18em;
     }
 
     &::before {
-      background: $white;
+      background: var(--color-white);
       clip-path: edge-polygon($edge-band);
     }
 
     &::after {
-      background: $yellow;
+      background: var(--color-yellow);
       clip-path: edge-polygon(0px);
     }
 
@@ -129,9 +128,9 @@ $title-comma-gap: 0.18em;
     @include lg {
       background: linear-gradient(
         90deg,
-        rgba($navy, 0.92) 0%,
-        rgba($navy, 0.75) 32%,
-        rgba($navy, 0) 62%
+        color-mix(in srgb, var(--color-navy) 92%, transparent) 0%,
+        color-mix(in srgb, var(--color-navy) 75%, transparent) 32%,
+        color-mix(in srgb, var(--color-navy) 0%, transparent) 62%
       );
       clip-path: none;
 
@@ -162,13 +161,13 @@ $title-comma-gap: 0.18em;
     flex-direction: column;
     gap: 1.5rem;
     // clears the fixed nav bar
-    padding: calc(#{$nav-height} + 1.5rem) 1.5rem 1.5rem;
+    padding: calc(var(--nav-height) + 1.5rem) var(--page-gutter) 1.5rem;
 
     @include lg {
       width: 100%;
-      max-width: 1280px;
+      max-width: var(--content-max-width);
       margin: 0 auto;
-      padding: calc(#{$nav-height} + 2rem) 2rem 3rem;
+      padding: calc(var(--nav-height) + 2rem) var(--page-gutter-wide) 3rem;
       box-sizing: border-box;
 
       > * {
@@ -190,10 +189,10 @@ $title-comma-gap: 0.18em;
       .accent {
         display: block;
         margin-top: $title-comma-gap;
-        color: $red;
+        color: var(--color-red);
 
         @include lg {
-          color: $yellow;
+          color: var(--color-yellow);
         }
       }
     }
@@ -201,15 +200,15 @@ $title-comma-gap: 0.18em;
     .hero-tagline {
       margin: 0;
       max-width: 420px;
-      font-family: $font;
+      font-family: var(--font-body);
       font-size: 1.0625rem;
       font-weight: 500;
-      line-height: 1.55;
+      line-height: var(--line-height-body);
 
       @include lg {
         font-size: 1.1875rem;
-        font-weight: 400;
-        color: $mist;
+        font-weight: var(--font-weight-regular);
+        color: var(--color-mist);
       }
     }
 
@@ -222,21 +221,21 @@ $title-comma-gap: 0.18em;
     // navy buttons on the yellow phone panel, livery ones on the photo
     .hero-cta {
       @media (width < #{$screen-lg-min}) {
-        background: $navy;
-        border-color: $navy;
-        color: $white;
+        background: var(--color-navy);
+        border-color: var(--color-navy);
+        color: var(--color-white);
       }
     }
 
     .hero-secondary {
       @media (width < #{$screen-lg-min}) {
-        border-color: $navy;
-        color: $navy;
+        border-color: var(--color-navy);
+        color: var(--color-navy);
 
         &:hover,
         &:focus-visible {
-          background: $navy;
-          color: $white;
+          background: var(--color-navy);
+          color: var(--color-white);
         }
       }
     }

@@ -2,10 +2,11 @@
 // whole site uses this one quiet style: a short rise and fade, eased out, so
 // content settles into place instead of flying in.
 
+import { EASE_OUT } from "./motion";
+
 const MS_PER_SECOND = 1000;
 const DURATION_MS = 450;
 const RISE_PX = 20;
-const EASE_OUT = [0.22, 1, 0.36, 1];
 // reveal once a fifth of the element is on screen, and only the first time
 const viewport = { once: true, amount: 0.2 };
 

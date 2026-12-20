@@ -56,7 +56,7 @@ const CheckoutForm = ({ planId, onSelectPlan, onSubmit }) => {
               <label
                 htmlFor={plan.id}
                 className="plan-option"
-                style={{ borderTopColor: plan.color }}
+                data-accent={plan.accent}
                 key={plan.id}
               >
                 <input

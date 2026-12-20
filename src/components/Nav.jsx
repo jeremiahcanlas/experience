@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
 import Icon from "./Icon";
 import { BRAND, navCopy } from "../content/copy";
+import { EASE_OUT } from "../utils/motion";
 import { ROUTE } from "../utils/routes";
 import { SCROLL_TARGET, SECTION, scrollToSection } from "../utils/sections";
 
@@ -12,7 +13,6 @@ import { SCROLL_TARGET, SECTION, scrollToSection } from "../utils/sections";
 // scaled rather than revealed with clip-path: a transform only moves an
 // already-painted layer, while clip-path repaints the whole screen each frame
 // on most phones. Opening eases out so it moves on the very first frame.
-const EASE_OUT = [0.22, 1, 0.36, 1];
 const EASE_IN = [0.64, 0, 0.78, 0];
 
 const circle = {
