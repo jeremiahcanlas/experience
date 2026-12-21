@@ -13,7 +13,6 @@ const NotFound = () => (
     <Button
       label={notFoundCopy.cta}
       to={ROUTE.home}
-      className="redirect-btn"
       revealDelay={REVEAL.button}
     />
   </div>

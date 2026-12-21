@@ -1,23 +1,19 @@
-@use "colors" as *;
-@use "typography" as *;
-
 // Livery headings: Anton, leaning forward like the stripes.
 .fancy {
-  font-family: $logo;
-  // Anton has a single weight; anything bolder would be faked
-  font-weight: normal;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-regular);
   letter-spacing: 0.01em;
   line-height: 0.95;
-  transform: skewX(-8deg);
+  transform: skewX(var(--skew-heading));
 }
 
 // the highlighted word in a heading
 .accent {
-  color: $yellow;
+  color: var(--color-yellow);
 }
 
 .accent-red {
-  color: $red;
+  color: var(--color-red);
 }
 
 // small label in a solid block, e.g. INTERACTIVE RALLY EXPERIENCE
@@ -26,12 +22,12 @@
   align-self: flex-start;
   margin: 0;
   padding: 0.4rem 0.75rem;
-  background: $red;
-  color: $white;
-  font-family: $font;
-  font-weight: 700;
-  font-size: 0.8rem;
-  letter-spacing: 3px;
+  background: var(--color-red);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--letter-spacing-tag);
   text-transform: uppercase;
 }
 
@@ -56,27 +52,28 @@
   overflow: visible;
 }
 
-// the three livery stripes (yellow, white, red), drawn as children of
-// .livery-stripes; used in the hero and the checkout loader
+// The three livery stripes (yellow, white, red), drawn by three .stripe
+// children; used in the hero and the checkout loader. The skew is on the
+// group, which looks the same as skewing each stripe (they share a centre
+// line) and leaves the stripes' own transform free for animation.
 .livery-stripes {
   display: flex;
   gap: 22px;
   pointer-events: none;
+  transform: skewX(var(--skew-stripe));
 
   .stripe {
-    transform: skewX(-24deg);
-
     &:nth-child(1) {
       flex: 3;
-      background: $yellow;
+      background: var(--color-yellow);
     }
     &:nth-child(2) {
       flex: 1;
-      background: $white;
+      background: var(--color-white);
     }
     &:nth-child(3) {
       flex: 1;
-      background: $red;
+      background: var(--color-red);
     }
   }
 }

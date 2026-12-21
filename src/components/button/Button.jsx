@@ -13,12 +13,10 @@ const Button = ({
   onClick,
   type = "button",
   className,
-  style,
   revealDelay,
 }) => {
   const shared = {
     className: className ? `button ${className}` : "button",
-    style,
     ...(revealDelay === undefined ? {} : reveal({ delay: revealDelay })),
   };
   const content = <span className="button-label">{label}</span>;

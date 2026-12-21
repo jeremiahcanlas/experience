@@ -1,42 +1,35 @@
-@use "colors" as *;
-@use "typography" as *;
 @use "viewport" as *;
+@use "mixins" as *;
 
-// Navy page with three white plan cards. Each card's top border takes its
-// plan's colour (set in Price.jsx).
+// Navy page with three white plan cards. Each card's top border and number
+// take its plan's colour (--accent-color, from data-accent in Price.jsx).
 .price {
-  background: $navy;
-  color: $white;
-  min-height: $full-screen-height;
+  background: var(--color-navy);
+  color: var(--color-white);
+  min-height: var(--full-screen-height);
   width: 100%;
   box-sizing: border-box;
-  padding: 7.5rem 1.5rem 5rem;
-
-  @include lg {
-    padding: 9rem 2rem 6rem;
-  }
+  @include page-padding;
 
   .main {
-    max-width: 1280px;
+    max-width: var(--content-max-width);
     margin: 0 auto 3rem;
 
     h1 {
       margin: 0;
-      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-size: var(--font-size-page-title);
       line-height: 0.95;
     }
 
     p {
       margin: 1rem 0 0;
-      font-family: $font;
-      font-size: 1.125rem;
-      line-height: 1.55;
-      color: $mist;
+      @include lead-text;
+      color: var(--color-mist);
     }
   }
 
   .plans {
-    max-width: 1280px;
+    max-width: var(--content-max-width);
     margin: 0 auto;
     display: grid;
     gap: 1.5rem;
@@ -51,19 +44,19 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    background: $white;
-    color: $navy;
-    border-radius: 0.75rem;
-    border-top: 10px solid $yellow;
+    background: var(--color-white);
+    color: var(--color-navy);
+    border-radius: var(--radius-card);
+    border-top: var(--border-width-card-top) solid var(--accent-color);
     padding: 2rem 1.75rem;
 
     p {
       margin: 0;
-      font-family: $font;
+      font-family: var(--font-body);
     }
 
     &.plan-recommended {
-      box-shadow: 0 0 0 4px $yellow;
+      box-shadow: 0 0 0 4px var(--color-yellow);
 
       @include lg {
         transform: translateY(-0.75rem);
@@ -74,18 +67,19 @@
       position: absolute;
       top: 1.25rem;
       right: 1.25rem;
-      background: $red;
-      color: $white;
-      font-weight: 700;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
+      background: var(--color-red);
+      color: var(--color-white);
+      font-weight: var(--font-weight-bold);
+      font-size: var(--font-size-caption);
+      letter-spacing: var(--letter-spacing-label);
       padding: 0.35rem 0.6rem;
-      transform: skewX(-8deg);
+      transform: skewX(var(--skew-heading));
     }
 
     .plan-number {
-      font-family: $logo;
-      font-size: 3.5rem;
+      font-family: var(--font-display);
+      font-size: var(--font-size-display-sm);
+      color: var(--accent-color);
       line-height: 1;
     }
 
@@ -93,40 +87,39 @@
       margin: 0.5rem 0 0;
       font-size: 2.5rem;
       text-transform: uppercase;
-      color: $navy;
+      color: var(--color-navy);
     }
 
     .plan-duration {
       margin-top: 0.25rem;
-      font-weight: 700;
-      font-size: 0.875rem;
+      font-weight: var(--font-weight-bold);
+      font-size: var(--font-size-small);
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: $ink-soft;
+      color: var(--color-ink-soft);
     }
 
     .plan-price {
       margin: 1.25rem 0 0.5rem;
       font-weight: 800;
-      font-size: 1.75rem;
-      color: $green;
+      font-size: var(--font-size-heading);
+      color: var(--color-green);
 
       // the crossed-out regular price
       span {
         text-decoration: line-through;
-        color: $ink-soft;
+        color: var(--color-ink-soft);
         font-size: 2.25rem;
       }
     }
 
     .plan-summary {
-      font-size: 1rem;
+      font-size: var(--font-size-body);
       line-height: 1.5;
-      color: $ink-soft;
+      color: var(--color-ink-soft);
     }
 
     .button {
-      margin-top: auto;
       align-self: flex-start;
       margin-top: 2rem;
     }

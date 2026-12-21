@@ -1,5 +1,3 @@
-@use "colors" as *;
-@use "typography" as *;
 @use "viewport" as *;
 
 .footer {
@@ -9,19 +7,19 @@
 
   // call to action (or the perks, on the price page); hidden on checkout
   .footer-cta {
-    background: $white;
-    color: $navy;
+    background: var(--color-white);
+    color: var(--color-navy);
     display: flex;
     flex-direction: column;
     gap: 2rem;
-    padding: 5rem 1.5rem;
+    padding: 5rem var(--page-gutter);
     box-sizing: border-box;
 
     @include md {
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
-      padding: 6rem max(2rem, calc((100% - 1280px) / 2 + 2rem));
+      padding: 6rem var(--page-gutter-centred);
     }
 
     // the price page puts the perks band here instead, edge to edge
@@ -39,42 +37,42 @@
 
       p {
         margin: 1rem 0 0;
-        font-family: $font;
-        font-size: 1.125rem;
-        color: $ink-soft;
+        font-family: var(--font-body);
+        font-size: var(--font-size-lead);
+        color: var(--color-ink-soft);
       }
     }
   }
 
   // support email, logo and credit
   .footer-bottom {
-    background: $navy;
-    border-top: 6px solid $yellow;
-    color: $white;
+    background: var(--color-navy);
+    border-top: var(--border-width-accent) solid var(--color-yellow);
+    color: var(--color-white);
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    padding: 2.5rem 1.5rem;
+    padding: 2.5rem var(--page-gutter);
     box-sizing: border-box;
 
     @include md {
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
-      padding: 2.5rem max(2rem, calc((100% - 1280px) / 2 + 2rem));
+      padding: 2.5rem var(--page-gutter-centred);
     }
 
     .footer-contact {
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      color: $mist;
+      color: var(--color-mist);
 
       p {
         margin: 0;
-        font-family: $font;
-        font-size: 0.9rem;
-        letter-spacing: 0.08em;
+        font-family: var(--font-body);
+        font-size: var(--font-size-meta);
+        letter-spacing: var(--letter-spacing-label);
       }
     }
 
@@ -86,14 +84,14 @@
       .footer-logo {
         margin: 0;
         font-size: 2rem;
-        color: $white;
+        color: var(--color-white);
       }
 
       .footer-copyright {
         margin: 0.25rem 0 0;
-        font-family: $font;
-        font-size: 0.875rem;
-        color: $mist-dim;
+        font-family: var(--font-body);
+        font-size: var(--font-size-small);
+        color: var(--color-mist-dim);
       }
     }
   }

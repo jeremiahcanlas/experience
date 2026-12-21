@@ -1,5 +1,5 @@
+@use "theme";
 @use "helper";
-@use "viewport" as *;
 
 @use "redirect";
 @use "hero";
@@ -19,7 +19,7 @@ html {
   scrollbar-gutter: stable;
   // in-page jumps (scrollToSection, #anchors) stop below the fixed nav bar
   // instead of tucking the section's top under it
-  scroll-padding-top: $nav-height;
+  scroll-padding-top: var(--nav-height);
 }
 
 // The page behind the open nav menu doesn't scroll. .nav-cover only exists
@@ -30,7 +30,7 @@ html:has(.nav-cover) {
 
 // placeholder while a lazily loaded page downloads (see App.jsx)
 .page-loading {
-  min-height: $full-screen-height;
+  min-height: var(--full-screen-height);
 }
 
 body {
@@ -44,13 +44,7 @@ body {
     position: relative;
   }
 
-  a,
-  a:visited,
-  a:hover,
-  a:focus,
-  a:active {
+  a {
     text-decoration: none;
-    max-width: 14rem;
-    max-height: 4rem;
   }
 }

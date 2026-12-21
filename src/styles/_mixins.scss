@@ -1,0 +1,20 @@
+@use "viewport" as *;
+
+// Declaration groups shared by several components. Values come from the
+// tokens in _theme.scss.
+
+// Pages that start under the fixed nav bar: price, checkout, confirmation.
+@mixin page-padding {
+  padding: 7.5rem var(--page-gutter) 5rem;
+
+  @include lg {
+    padding: 9rem var(--page-gutter-wide) 6rem;
+  }
+}
+
+// The paragraph under a section heading.
+@mixin lead-text {
+  font-family: var(--font-body);
+  font-size: var(--font-size-lead);
+  line-height: var(--line-height-body);
+}

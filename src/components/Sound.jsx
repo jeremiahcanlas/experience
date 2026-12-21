@@ -3,6 +3,7 @@ import { faAngleDown } from "@fortawesome/free-solid-svg-icons";
 import Icon from "./Icon";
 import Lines from "./Lines";
 import { soundCopy } from "../content/copy";
+import tokens from "../styles/tokens.module.scss";
 import { photoByName } from "../utils/heroImages";
 import { reveal } from "../utils/reveal";
 import { SCROLL_TARGET, scrollToSection } from "../utils/sections";
@@ -10,7 +11,7 @@ import { SCROLL_TARGET, scrollToSection } from "../utils/sections";
 // the Hyundai i20 in a dust cloud
 const soundPhoto = photoByName("car1");
 // the photo takes half the row from lg up, the full width below
-const SOUND_IMAGE_SIZES = "(width >= 900px) 50vw, 100vw";
+const SOUND_IMAGE_SIZES = `(width >= ${tokens.screenLgMin}) 50vw, 100vw`;
 
 // Entrance delays (ms): photo, title, tagline, scroll arrow.
 const REVEAL = { photo: 0, title: 80, tagline: 160, scrollArrow: 240 };

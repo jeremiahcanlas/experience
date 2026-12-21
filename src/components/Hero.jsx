@@ -17,8 +17,15 @@ const HERO_IMAGE_SIZES = "max(100vw, 150vh)";
 const IMAGE_FADE_SECONDS = 1;
 
 // The stripes sweep in one after another, then the car fades in on top.
+// Their colours come from .livery-stripes in _helper.scss, in this order.
+const STRIPES = [
+  { colour: "yellow", delay: 0.1 },
+  { colour: "white", delay: 0.22 },
+  { colour: "red", delay: 0.34 },
+];
 const STRIPE_EASE = [0.2, 0.8, 0.2, 1];
-const STRIPE_DELAYS = [0.1, 0.22, 0.34];
+const STRIPE_SWEEP_SECONDS = 0.9;
+const CAR_FADE_SECONDS = 0.8;
 const CAR_DELAY_SECONDS = 0.5;
 
 // Entrance delays (ms): tag, title, tagline, buttons.
@@ -32,7 +39,7 @@ const Hero = ({ ref }) => {
       <div className="hero-art">
         <div
           className="image-placeholder"
-          style={{ backgroundImage: `url(${heroPhoto.placeholder})` }}
+          style={{ "--placeholder-image": `url(${heroPhoto.placeholder})` }}
           aria-hidden="true"
         />
         <picture>
@@ -58,13 +65,17 @@ const Hero = ({ ref }) => {
             phones: the slanted livery edge along the top of the photo */}
         <div className="hero-shade" aria-hidden="true" />
         <div className="hero-stripes livery-stripes" aria-hidden="true">
-          {STRIPE_DELAYS.map((delay) => (
+          {STRIPES.map(({ colour, delay }) => (
             <m.div
-              key={delay}
+              key={colour}
               className="stripe"
-              initial={{ x: "-110%", skewX: -24 }}
-              animate={{ x: 0, skewX: -24 }}
-              transition={{ duration: 0.9, ease: STRIPE_EASE, delay }}
+              initial={{ x: "-110%" }}
+              animate={{ x: 0 }}
+              transition={{
+                duration: STRIPE_SWEEP_SECONDS,
+                ease: STRIPE_EASE,
+                delay,
+              }}
             />
           ))}
         </div>
@@ -77,7 +88,7 @@ const Hero = ({ ref }) => {
           className="hero-layer hero-car"
           initial={{ opacity: 0 }}
           animate={{ opacity: isImageLoaded ? 1 : 0 }}
-          transition={{ duration: 0.8, delay: CAR_DELAY_SECONDS }}
+          transition={{ duration: CAR_FADE_SECONDS, delay: CAR_DELAY_SECONDS }}
         />
       </div>
 

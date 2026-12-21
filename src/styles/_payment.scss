@@ -1,17 +1,12 @@
-@use "colors" as *;
-@use "typography" as *;
 @use "viewport" as *;
-
-// How long each loader step lasts (LOADER_MS in Payment.jsx), so the
-// loader's bar fills just as the next screen appears.
-$loader-ms: 3000ms;
+@use "mixins" as *;
 
 .payment {
-  min-height: $full-screen-height;
+  min-height: var(--full-screen-height);
   width: 100%;
-  background: $navy;
-  color: $white;
-  font-family: $font;
+  background: var(--color-navy);
+  color: var(--color-white);
+  font-family: var(--font-body);
   box-sizing: border-box;
 
   h1 {
@@ -24,17 +19,13 @@ $loader-ms: 3000ms;
   .payment-form {
     max-width: 1080px;
     margin: 0 auto;
-    padding: 7.5rem 1.5rem 5rem;
-
-    @include lg {
-      padding: 9rem 2rem 6rem;
-    }
+    @include page-padding;
 
     form {
-      background: $white;
-      color: $navy;
-      border-radius: 0.75rem;
-      border-top: 10px solid $yellow;
+      background: var(--color-white);
+      color: var(--color-navy);
+      border-radius: var(--radius-card);
+      border-top: var(--border-width-card-top) solid var(--color-yellow);
       padding: 2rem 1.5rem;
 
       @include md {
@@ -46,10 +37,10 @@ $loader-ms: 3000ms;
     .tiers > p,
     .credentials p:not(.field-error) {
       margin: 0 0 1rem;
-      font-family: $logo;
-      font-size: 1.5rem;
+      font-family: var(--font-display);
+      font-size: var(--font-size-heading-sm);
       text-transform: uppercase;
-      color: $navy;
+      color: var(--color-navy);
     }
 
     .tiers {
@@ -65,16 +56,17 @@ $loader-ms: 3000ms;
       }
     }
 
-    // each plan is a card; its top border takes the plan's colour (set in
-    // CheckoutForm.jsx) and the whole card turns navy once chosen
+    // each plan is a card; its top border takes the plan's colour
+    // (--accent-color, from data-accent in CheckoutForm.jsx) and the whole
+    // card turns navy once chosen
     .plan-option {
       position: relative;
       display: flex;
       flex-direction: column;
       gap: 0.25rem;
       padding: 1rem 1.25rem;
-      border: 2px solid $mist;
-      border-top: 6px solid $yellow;
+      border: 2px solid var(--color-mist);
+      border-top: var(--border-width-accent) solid var(--accent-color);
       border-radius: 0.5rem;
       cursor: pointer;
 
@@ -85,28 +77,29 @@ $loader-ms: 3000ms;
       }
 
       .plan-option-name {
-        font-family: $logo;
-        font-size: 1.5rem;
+        font-family: var(--font-display);
+        font-size: var(--font-size-heading-sm);
         text-transform: uppercase;
       }
 
       .plan-option-summary {
-        font-size: 0.875rem;
-        color: $ink-soft;
+        font-size: var(--font-size-small);
+        color: var(--color-ink-soft);
       }
 
       &:has(input:checked) {
-        background: $navy;
-        border-color: $navy;
-        color: $white;
+        background: var(--color-navy);
+        border-color: var(--color-navy);
+        border-top-color: var(--accent-color);
+        color: var(--color-white);
 
         .plan-option-summary {
-          color: $mist;
+          color: var(--color-mist);
         }
       }
 
       &:has(input:focus-visible) {
-        outline: 3px solid $red;
+        outline: 3px solid var(--color-red);
         outline-offset: 2px;
       }
     }
@@ -129,43 +122,43 @@ $loader-ms: 3000ms;
       label {
         display: block;
         margin-bottom: 0.35rem;
-        font-size: 0.75rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        color: $ink-soft;
+        font-size: var(--font-size-caption);
+        font-weight: var(--font-weight-bold);
+        letter-spacing: var(--letter-spacing-label);
+        color: var(--color-ink-soft);
       }
 
       input {
         width: 100%;
         box-sizing: border-box;
         padding: 0.7rem 0.8rem;
-        border: 2px solid $mist;
+        border: 2px solid var(--color-mist);
         border-radius: 0.35rem;
         font: inherit;
-        color: $navy;
-        background: $white;
+        color: var(--color-navy);
+        background: var(--color-white);
 
         &:focus {
           outline: none;
-          border-color: $navy;
+          border-color: var(--color-navy);
         }
 
         &:disabled {
-          background: rgba($mist, 0.35);
-          color: $ink-soft;
+          background: color-mix(in srgb, var(--color-mist) 35%, transparent);
+          color: var(--color-ink-soft);
         }
       }
 
       // after the :focus rule above so the error border wins
       input.invalid {
-        border-color: $red;
+        border-color: var(--color-red);
       }
 
       .field-error {
         margin: 0.35rem 0 0;
-        font-size: 0.75rem;
-        font-weight: 700;
-        color: $red;
+        font-size: var(--font-size-caption);
+        font-weight: var(--font-weight-bold);
+        color: var(--color-red);
       }
     }
 
@@ -178,12 +171,12 @@ $loader-ms: 3000ms;
 
     .terms {
       margin: 0;
-      font-size: 0.8rem;
+      font-size: var(--font-size-label);
       line-height: 1.5;
-      color: $ink-soft;
+      color: var(--color-ink-soft);
 
       span {
-        color: $link;
+        color: var(--color-link);
         font-weight: 600;
         cursor: pointer;
       }
@@ -197,79 +190,59 @@ $loader-ms: 3000ms;
   // ---------- loader ----------
   .loader {
     position: relative;
-    min-height: $full-screen-height;
+    min-height: var(--full-screen-height);
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
     text-align: center;
 
+    // drawn by .livery-stripes (_helper.scss); this only sizes and sweeps them
     .loader-stripes {
       position: absolute;
       inset: -10% auto -10% 0;
-      display: flex;
       gap: 18px;
       width: 260px;
       animation: loader-sweep 1.6s linear infinite;
       opacity: 0.9;
-
-      .loader-stripe {
-        transform: skewX(-24deg);
-      }
-
-      .stripe-yellow {
-        flex: 3;
-        background: $yellow;
-      }
-
-      .stripe-white {
-        flex: 1;
-        background: $white;
-      }
-
-      .stripe-red {
-        flex: 1;
-        background: $red;
-      }
     }
 
     .loader-content {
       position: relative;
-      padding: 0 1.5rem;
+      padding: 0 var(--page-gutter);
     }
 
     h2 {
       margin: 0;
       font-size: clamp(2rem, 5vw, 3.5rem);
       line-height: 1;
-      text-shadow: 0 0 24px $navy;
+      text-shadow: 0 0 24px var(--color-navy);
     }
 
     .loader-bar {
       width: min(320px, 70vw);
       height: 8px;
       margin: 1.5rem auto 0;
-      background: rgba($white, 0.15);
-      transform: skewX(-24deg);
+      background: color-mix(in srgb, var(--color-white) 15%, transparent);
+      transform: skewX(var(--skew-stripe));
 
       span {
         display: block;
         height: 100%;
-        background: $yellow;
-        animation: loader-fill $loader-ms linear forwards;
+        background: var(--color-yellow);
+        // --loader-duration (ms) is set by PaymentLoader, so the bar fills
+        // just as Payment moves on to the next step
+        animation: loader-fill calc(var(--loader-duration) * 1ms) linear
+          forwards;
       }
     }
   }
 
   // ---------- confirmation ----------
   .confirmation-page {
-    min-height: $full-screen-height;
-    padding: 7.5rem 1.5rem 5rem;
+    min-height: var(--full-screen-height);
+    @include page-padding;
     box-sizing: border-box;
-
-    @include lg {
-      padding: 9rem 2rem 6rem;
-    }
 
     .confirmation {
       max-width: 720px;
@@ -277,22 +250,22 @@ $loader-ms: 3000ms;
     }
 
     h1 span {
-      color: $yellow;
+      color: var(--color-yellow);
       text-transform: capitalize;
     }
 
     .confirmation-intro {
       margin: -1rem 0 2rem;
-      font-size: 1.125rem;
-      color: $mist;
+      font-size: var(--font-size-lead);
+      color: var(--color-mist);
     }
   }
 
   // the entry ticket: a white card with a navy stub and a dashed tear line
   .ticket {
-    background: $white;
-    color: $navy;
-    border-radius: 0.75rem;
+    background: var(--color-white);
+    color: var(--color-navy);
+    border-radius: var(--radius-card);
     overflow: hidden;
 
     .ticket-head {
@@ -301,13 +274,13 @@ $loader-ms: 3000ms;
       align-items: center;
       gap: 1rem;
       padding: 1.25rem 1.5rem;
-      background: $yellow;
-      border-bottom: 3px dashed $navy;
+      background: var(--color-yellow);
+      border-bottom: 3px dashed var(--color-navy);
 
       p {
         margin: 0;
-        font-family: $logo;
-        font-size: 1.5rem;
+        font-family: var(--font-display);
+        font-size: var(--font-size-heading-sm);
       }
     }
 
@@ -320,34 +293,34 @@ $loader-ms: 3000ms;
 
       dt {
         font-size: 0.7rem;
-        font-weight: 700;
+        font-weight: var(--font-weight-bold);
         letter-spacing: 0.1em;
-        color: $ink-soft;
+        color: var(--color-ink-soft);
       }
 
       dd {
         margin: 0.25rem 0 0;
-        font-weight: 700;
+        font-weight: var(--font-weight-bold);
         font-size: 1.05rem;
       }
 
       .membership-tier {
-        font-family: $logo;
-        font-weight: normal;
-        font-size: 1.5rem;
+        font-family: var(--font-display);
+        font-weight: var(--font-weight-regular);
+        font-size: var(--font-size-heading-sm);
         text-transform: uppercase;
-        color: $red;
+        color: var(--color-red);
       }
     }
 
     .ticket-email {
       margin: 0;
       padding: 1rem 1.5rem 1.5rem;
-      font-size: 0.9rem;
-      color: $ink-soft;
+      font-size: var(--font-size-meta);
+      color: var(--color-ink-soft);
 
       b {
-        color: $navy;
+        color: var(--color-navy);
       }
     }
   }
@@ -361,12 +334,13 @@ $loader-ms: 3000ms;
 }
 
 @keyframes loader-sweep {
+  // the translate property, not transform, so the stripes keep their skew
   from {
-    transform: translateX(-120%);
+    translate: -120%;
   }
 
   to {
-    transform: translateX(calc(100vw + 20%));
+    translate: calc(100vw + 20%);
   }
 }
 
@@ -383,6 +357,6 @@ $loader-ms: 3000ms;
 @media (prefers-reduced-motion: reduce) {
   .payment .loader .loader-stripes {
     animation: none;
-    transform: translateX(10vw);
+    translate: 10vw;
   }
 }

@@ -1,26 +1,24 @@
-@use "colors" as *;
-@use "typography" as *;
 @use "viewport" as *;
 
 // Deep navy section with the fan quotes on cards.
 .reviews-section {
   width: 100%;
-  background: $navy-deep;
-  color: $white;
+  background: var(--color-navy-deep);
+  color: var(--color-white);
 
   .review-container {
-    max-width: 1280px;
+    max-width: var(--content-max-width);
     margin: 0 auto;
-    padding: 5rem 1.5rem;
+    padding: 5rem var(--page-gutter);
     box-sizing: border-box;
 
     @include lg {
-      padding: 6rem 2rem;
+      padding: 6rem var(--page-gutter-wide);
     }
 
     h2 {
       margin: 0 0 2.5rem;
-      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-size: var(--font-size-section-title);
       line-height: 1;
       cursor: default;
     }
@@ -37,34 +35,34 @@
   }
 
   .review {
-    background: rgba($white, 0.06);
-    border-left: 6px solid $yellow;
+    background: color-mix(in srgb, var(--color-white) 6%, transparent);
+    border-left: var(--border-width-accent) solid var(--color-yellow);
     padding: 1.75rem 1.5rem;
 
     .stars {
-      color: $yellow;
+      color: var(--color-yellow);
 
       .icon {
         margin-right: 0.25rem;
-        font-size: 1rem;
+        font-size: var(--font-size-body);
       }
     }
 
     h3 {
       margin: 1rem 0 0.5rem;
-      font-family: $logo;
-      font-weight: normal;
-      font-size: 1.5rem;
+      font-family: var(--font-display);
+      font-weight: var(--font-weight-regular);
+      font-size: var(--font-size-heading-sm);
       text-transform: uppercase;
-      color: $white;
+      color: var(--color-white);
     }
 
     p {
       margin: 0;
-      font-family: $font;
-      font-size: 1rem;
+      font-family: var(--font-body);
+      font-size: var(--font-size-body);
       line-height: 1.6;
-      color: $mist;
+      color: var(--color-mist);
     }
   }
 }

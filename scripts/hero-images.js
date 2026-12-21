@@ -5,13 +5,13 @@
 //
 // Writes <name>-<width>.avif and .webp for each width, and prints each image's
 // tiny blurred-preview placeholder as a data URL: paste it into the matching
-// entry in src/utils/heroImages.js. WIDTHS must match that file.
+// entry in src/utils/heroImages.js.
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import sharp from "sharp";
+import { HERO_IMAGE_WIDTHS } from "../src/utils/heroImageWidths.js";
 
-const WIDTHS = [640, 1280, 1920, 2560];
 const PLACEHOLDER_WIDTH = 24;
 const AVIF = { quality: 50, effort: 6 };
 const WEBP = { quality: 72 };
@@ -23,7 +23,7 @@ fs.mkdirSync(outDir, { recursive: true });
 for (const input of inputs) {
   const name = path.basename(input, path.extname(input));
   const source = sharp(input).rotate(); // honour EXIF orientation
-  for (const width of WIDTHS) {
+  for (const width of HERO_IMAGE_WIDTHS) {
     const resized = source.clone().resize({ width, withoutEnlargement: true });
     await resized.clone().avif(AVIF).toFile(`${outDir}/${name}-${width}.avif`);
     await resized.clone().webp(WEBP).toFile(`${outDir}/${name}-${width}.webp`);

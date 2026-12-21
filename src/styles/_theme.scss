@@ -1,0 +1,88 @@
+// The site's single source of design tokens, as CSS custom properties.
+// main.scss loads this once; every stylesheet reads the tokens with var().
+// Breakpoints can't be custom properties (media queries don't read them), so
+// they stay Sass variables in _viewport.scss.
+:root {
+  // The Livery palette: navy body, yellow/white/red race stripes, and a green
+  // for the price.
+  --color-white: #ffffff;
+  --color-navy: #0f1a3d;
+  --color-navy-deep: #0a1430;
+  --color-ink-soft: #3a4566;
+  --color-mist: #d6dcf0;
+  --color-mist-dim: #b9c2e0;
+  --color-yellow: #ffcc00;
+  --color-green: #0a7a5a;
+  --color-red: #e63322;
+  --color-link: #2f1fe9;
+
+  // Anton and Work Sans are bundled from @fontsource (imported in main.jsx).
+  // Work Sans is the variable version: one file covers every weight.
+  --font-body: "Work Sans Variable", sans-serif;
+  --font-display: "Anton", sans-serif;
+
+  // type scale, smallest to largest
+  --font-size-caption: 0.75rem;
+  --font-size-label: 0.8rem;
+  --font-size-small: 0.875rem;
+  --font-size-meta: 0.9rem;
+  --font-size-body: 1rem;
+  --font-size-lead: 1.125rem;
+  --font-size-heading-sm: 1.5rem;
+  --font-size-heading: 1.75rem;
+  --font-size-display-sm: 3.5rem;
+  --font-size-section-title: clamp(3rem, 6vw, 4.5rem);
+  --font-size-page-title: clamp(3rem, 7vw, 5.5rem);
+
+  // Anton has a single weight; anything bolder would be faked
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+
+  --line-height-body: 1.55;
+  --letter-spacing-label: 0.08em;
+  --letter-spacing-tag: 3px;
+
+  --radius-card: 0.75rem;
+  --border-width-accent: 6px;
+  --border-width-card-top: 10px;
+
+  // the forward lean of headings, and the steeper slant of the livery stripes
+  --skew-heading: -8deg;
+  --skew-stripe: -24deg;
+
+  --duration-fast: 0.2s;
+  --duration-medium: 0.3s;
+  --ease-standard: ease;
+
+  // Height of a full-screen section. lvh is the screen height with the mobile
+  // browser toolbars hidden, so sections still fill the screen after the
+  // toolbars slide away during scrolling (svh would leave a gap below them,
+  // and dvh resizes every section while the toolbars move). While the
+  // toolbars are showing, the bottom of a section sits behind them.
+  --full-screen-height: 100lvh;
+  // the fixed nav bar's height; sections that start under it pad by this much
+  --nav-height: 5rem;
+  // page content width, and the side padding that keeps text off the edges
+  --content-max-width: 1280px;
+  --page-gutter: 1.5rem;
+  --page-gutter-wide: 2rem;
+  // full-bleed sections: side padding that lines their content up with the
+  // --content-max-width column
+  --page-gutter-centred: max(
+    var(--page-gutter-wide),
+    calc((100% - var(--content-max-width)) / 2 + var(--page-gutter-wide))
+  );
+}
+
+// Plan cards take their plan's livery colour (accent in content/plans.js).
+[data-accent="yellow"] {
+  --accent-color: var(--color-yellow);
+}
+
+[data-accent="green"] {
+  --accent-color: var(--color-green);
+}
+
+[data-accent="red"] {
+  --accent-color: var(--color-red);
+}
